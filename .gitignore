@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build & cache
+dist/
+build/
+.cache/
+*.cache
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+temp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Database dumps & local SQLite
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
