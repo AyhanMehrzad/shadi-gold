@@ -34,3 +34,6 @@ desktop.ini
 *.sqlite
 *.sqlite3
 *.db
+
+# Redundant extracted icon archive (already extracted to Fonts/, PNGs/, SVGs/, SVGs Flat/)
+phosphor-icons.zip
