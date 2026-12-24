@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 130" fill="none">
+  
+  <g transform="translate(8, 2)">
+    <g fill="none" stroke="#142019" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 45.12,8.00 L 66.88,8.00 Q 69.60,8.00 71.64,10.04 L 78.44,17.86 Q 80.48,20.24 78.44,22.96 L 59.40,41.66 Q 56.00,44.38 52.60,41.66 L 33.56,22.96 Q 31.52,20.24 33.56,17.86 L 40.36,10.04 Q 42.40,8.00 45.12,8.00 Z" stroke-width="3.23"/>
+    <path d="M 45.80,12.76 L 66.20,12.76 L 74.36,20.92 L 56.00,39.28 L 37.64,20.92 Z" stroke-width="1.29"/>
+    <line x1="37.64" y1="20.92" x2="74.36" y2="20.92" stroke-width="1.16"/>
+    <polyline points="45.80,12.76 49.54,20.92 56.00,12.76 62.46,20.92 66.20,12.76" stroke-width="1.09"/>
+    <polyline points="37.64,20.92 47.16,16.84 56.00,20.92 64.84,16.84 74.36,20.92" stroke-width="0.82"/>
+    <line x1="49.54" y1="20.92" x2="56.00" y2="39.28" stroke-width="1.09"/>
+    <line x1="62.46" y1="20.92" x2="56.00" y2="39.28" stroke-width="1.09"/>
+    <line x1="56.00" y1="20.92" x2="56.00" y2="39.28" stroke-width="0.95"/>
+    <line x1="43.08" y1="20.92" x2="56.00" y2="39.28" stroke-width="0.75"/>
+    <line x1="68.92" y1="20.92" x2="56.00" y2="39.28" stroke-width="0.75"/>
+  </g>
+    <circle cx="56" cy="83" r="35" stroke="#142019" stroke-width="5" fill="none"/>
+    <circle cx="56" cy="83" r="27" stroke="#142019" stroke-width="2.2" fill="none"/>
+  </g>
+  <line x1="126" y1="30" x2="126" y2="100" stroke="#142019" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="150" y="68" fill="#142019" font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-size="40" font-weight="600" letter-spacing="5.5">SHADIGOLD</text>
+  <text x="152" y="99" fill="#142019" font-family="'Vazirmatn', system-ui, sans-serif" font-size="16" font-weight="500" letter-spacing="1.2" opacity="0.88">شادی گلد  ·  FINE GOLD GALLERY</text>
+</svg>

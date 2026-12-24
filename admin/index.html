@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="داشبورد مدیریت گالری طلا و جواهرات شادی‌گلد">
+  <title>داشبورد | پنل ادمین شادی‌گلد</title>
+  <link rel="stylesheet" href="assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="assets/css/vazirmatn.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-root="" data-page="dashboard" data-title="داشبورد مدیریت شادی‌گلد" data-subtitle="پایش لحظه‌ای نرخ طلا، موجودی گرمی و پیک VIP تبریز">
+  <main class="page-content" data-app-shell>
+    <section class="grid grid-4 mb-2" aria-label="شاخص‌های کلیدی">
+      <article class="card lift reveal" style="--delay:0ms">
+        <div class="stat">
+          <div><span class="stat-label">کل کاربران</span><p class="stat-value" id="kpi-users">...</p><span class="trend">مشتریان ثبت‌شده</span></div>
+          <span class="stat-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+        </div>
+      </article>
+      <article class="card lift reveal" style="--delay:80ms">
+        <div class="stat">
+          <div><span class="stat-label">فروش قطعی</span><p class="stat-value" id="kpi-revenue">...</p><span class="trend">مجموع تراکنش‌های موفق</span></div>
+          <span class="stat-icon"><i class="fas fa-coins" aria-hidden="true"></i></span>
+        </div>
+      </article>
+      <article class="card lift reveal" style="--delay:160ms">
+        <div class="stat">
+          <div><span class="stat-label">سفارش‌های جاری</span><p class="stat-value" id="kpi-active-orders">...</p><span class="trend">در حال پردازش / ارسال</span></div>
+          <span class="stat-icon"><i class="fas fa-shipping-fast" aria-hidden="true"></i></span>
+        </div>
+      </article>
+      <article class="card lift reveal" style="--delay:240ms">
+        <div class="stat">
+          <div><span class="stat-label">آثار کم‌موجود</span><p class="stat-value" id="kpi-low-stock">...</p><span class="trend down">نیازمند شارژ کارگاه</span></div>
+          <span class="stat-icon"><i class="fas fa-gem" aria-hidden="true"></i></span>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid grid-3 mb-2">
+      <article class="card span-2 reveal" style="--delay:300ms">
+        <div class="section-head">
+          <div><h2>روند فروش هفتگی گالری</h2><p>عملکرد کلکسیون‌ها بر حسب حجم معاملات</p></div>
+          <a class="btn btn-secondary btn-sm" href="pages/finance/transactions.html">گزارش تراکنش‌ها <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+        </div>
+        <div class="chart" aria-label="نمودار ستونی فروش هفتگی">
+          <span class="chart-bar" style="--value:48%" data-label="شنبه"></span>
+          <span class="chart-bar" style="--value:65%" data-label="یکشنبه"></span>
+          <span class="chart-bar" style="--value:58%" data-label="دوشنبه"></span>
+          <span class="chart-bar" style="--value:82%" data-label="سه‌شنبه"></span>
+          <span class="chart-bar" style="--value:71%" data-label="چهارشنبه"></span>
+          <span class="chart-bar" style="--value:92%" data-label="پنجشنبه"></span>
+          <span class="chart-bar" style="--value:76%" data-label="جمعه"></span>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--delay:360ms">
+        <div class="section-head"><div><h2>رویدادهای زنده ارسال تبریز</h2><p>آخرین وضعیت ایستگاه‌های مرسولات</p></div></div>
+        <div class="list" id="dash-recent-events"></div>
+      </article>
+    </section>
+
+    <section class="grid grid-2 mb-2">
+      <article class="card reveal" style="--delay:420ms">
+        <div class="section-head"><div><h2>آخرین سفارش‌ها</h2><p>مدیریت و تخصیص پیک VIP تبریز</p></div><a class="btn btn-secondary btn-sm" href="pages/orders/new.html">مدیریت ارسال‌ها</a></div>
+        <div class="table-wrap">
+          <table class="data-table responsive">
+            <thead><tr><th>شماره</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+            <tbody id="dash-recent-orders-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--delay:480ms">
+        <div class="section-head"><div><h2>پرفروش‌ترین آثار گرمی</h2><p>قیمت‌گذاری زنده بر مبنای ArzDigital</p></div><a class="btn btn-secondary btn-sm" href="pages/products/index.html">همه محصولات</a></div>
+        <div class="list" id="dash-top-products"></div>
+      </article>
+    </section>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

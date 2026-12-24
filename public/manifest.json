@@ -1,0 +1,26 @@
+{
+  "name": "SHADIGOLD — گالری طلا و جواهرات شادی گلد",
+  "short_name": "شادی گلد",
+  "description": "گالری تخصصی طلا، جواهر، طراحی سه‌بعدی و تعمیرات آنلاین در تبریز با نرخ لحظه‌ای ArzDigital",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0E2C1C",
+  "background_color": "#07140D",
+  "icons": [
+    {
+      "src": "/svg/logos/ring-monogram-gold-foil.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/svg/logos/diamond-crest-gold-foil.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

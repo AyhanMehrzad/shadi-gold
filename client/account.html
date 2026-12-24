@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>خزانه شخصی و پروفایل کاربری | شادی گلد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="account">
+    <section class="section-dark" style="padding-top:36px;">
+      <div class="container">
+        <!-- Auth Gate -->
+        <div id="account-auth-gate" hidden class="glass-card" style="text-align:center;padding:56px 24px;max-width:560px;margin:auto;display:grid;gap:16px;justify-items:center;">
+          <img src="/svg/logos/ring-monogram-gold-foil.svg" alt="" style="width:74px;">
+          <h1 style="margin:0;color:var(--sg-gold-bright);">برای مشاهده خزانه شخصی وارد شوید</h1>
+          <p class="muted-dark" style="margin:0;">سفارش‌ها، رهگیری مرسوله، ارزش روز طلاهای خریداری‌شده، فاکتورهای رسمی و آدرس‌های تبریز در پروفایل شما نگهداری می‌شوند.</p>
+          <a href="/auth" class="btn btn-gold">ورود / ثبت‌نام با OTP یا گوگل</a>
+        </div>
+
+        <!-- Tabbed Account Dashboard -->
+        <div id="account-dashboard" hidden style="display:grid;gap:24px;">
+          <!-- Profile Hero Header -->
+          <div class="profile-hero">
+            <div class="profile-hero-top">
+              <div class="profile-identity">
+                <div id="acc-avatar" class="profile-avatar" aria-hidden="true">ش</div>
+                <div style="min-width:0;display:grid;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <h1 style="margin:0;font-size:clamp(1.35rem,2.6vw,1.9rem);" id="acc-welcome-name">...</h1>
+                    <span id="acc-tier-badge" class="status-pill gold">...</span>
+                    <span id="acc-nid-badge" class="status-pill gold">...</span>
+                  </div>
+                  <div class="muted-dark" style="font-size:0.88rem;display:flex;gap:12px;flex-wrap:wrap;">
+                    <span id="acc-welcome-contact" class="sg-mono" dir="ltr"></span>
+                    <span id="acc-member-since"></span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a id="acc-admin-btn" href="/admin" data-no-barba hidden class="btn btn-gold" style="min-height:42px;">پنل مدیریت</a>
+                <button type="button" id="acc-logout-btn" class="btn btn-outline-gold" style="min-height:42px;">خروج از حساب</button>
+              </div>
+            </div>
+
+            <!-- Profile Completion Bar -->
+            <div id="acc-completion-wrap" style="display:grid;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:0.84rem;">
+                <span>تکمیل پروفایل خزانه</span>
+                <strong id="acc-completion-pct" class="sg-num" style="color:var(--sg-gold-bright);">۰٪</strong>
+              </div>
+              <div class="completion-track"><div id="acc-completion-bar" class="completion-fill" style="width:0%;"></div></div>
+              <div id="acc-completion-missing" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+
+            <!-- 4-KPI Strip -->
+            <div class="grid-4" style="gap:14px;">
+              <div style="padding:14px;border-radius:14px;background:rgba(7,20,13,0.45);border:1px solid rgba(207,166,84,0.14);">
+                <small class="muted-dark">مجموع وزن طلای من</small>
+                <div id="kpi-total-grams" class="price-toman sg-num" style="font-size:1.25rem;">۰ گرم</div>
+              </div>
+              <div style="padding:14px;border-radius:14px;background:rgba(7,20,13,0.45);border:1px solid rgba(207,166,84,0.14);">
+                <small class="muted-dark">ارزش خام لحظه‌ای</small>
+                <div id="kpi-live-value" class="price-toman sg-num" style="font-size:1.25rem;">۰ تومان</div>
+              </div>
+              <div style="padding:14px;border-radius:14px;background:rgba(7,20,13,0.45);border:1px solid rgba(207,166,84,0.14);">
+                <small class="muted-dark">سفارش‌های ثبت‌شده</small>
+                <div id="kpi-orders-count" class="price-toman sg-num" style="font-size:1.25rem;">۰</div>
+              </div>
+              <div style="padding:14px;border-radius:14px;background:rgba(7,20,13,0.45);border:1px solid rgba(207,166,84,0.14);">
+                <small class="muted-dark">علاقه‌مندی‌ها</small>
+                <div id="kpi-wishlist-count" class="price-toman sg-num" style="font-size:1.25rem;">۰</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hash-Synced Tab Navigation & Panels -->
+          <div class="profile-shell">
+            <nav class="profile-nav" aria-label="بخش‌های پروفایل">
+              <button type="button" class="profile-tab-btn" data-tab="overview">
+                <span>نمای کلی</span>
+              </button>
+              <button type="button" class="profile-tab-btn" data-tab="orders">
+                <span>سفارش‌ها و فاکتور</span>
+                <span class="profile-tab-count sg-num" id="tab-count-orders">۰</span>
+              </button>
+              <button type="button" class="profile-tab-btn" data-tab="portfolio">
+                <span>پورتفوی طلا</span>
+              </button>
+              <button type="button" class="profile-tab-btn" data-tab="bespoke">
+                <span>سفارش ساخت اختصاصی</span>
+                <span class="profile-tab-count sg-num" id="tab-count-bespoke">۰</span>
+              </button>
+              <button type="button" class="profile-tab-btn" data-tab="addresses">
+                <span>آدرس‌های تبریز و کشور</span>
+                <span class="profile-tab-count sg-num" id="tab-count-addresses">۰</span>
+              </button>
+              <button type="button" class="profile-tab-btn" data-tab="wishlist">
+                <span>علاقه‌مندی‌ها</span>
+                <span class="profile-tab-count sg-num" id="tab-count-wishlist">۰</span>
+              </button>
+              <button type="button" class="profile-tab-btn" data-tab="settings">
+                <span>مشخصات و تنظیمات</span>
+              </button>
+            </nav>
+
+            <!-- Tab Panels -->
+            <div style="min-width:0;">
+              <!-- 1. Overview -->
+              <section class="profile-panel" data-tab-panel="overview">
+                <div class="glass-card" style="display:grid;gap:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <div>
+                      <h2 style="margin:0;color:var(--sg-gold-bright);">ارزش لحظه‌ای طلاهای من</h2>
+                      <small class="muted-dark">محاسبه خودکار مجموع گرم طلاهای خریداری‌شده بر اساس نرخ امروز ArzDigital</small>
+                    </div>
+                    <span id="ov-port-delta" class="status-pill success sg-num">+۰ تومان</span>
+                  </div>
+                  <div id="ov-quick-actions" style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-gold" style="min-height:42px;" data-jump-tab="orders">رهگیری سفارش‌ها</button>
+                    <a href="/collections" class="btn btn-outline-gold" style="min-height:42px;">مشاهده کلکسیون‌ها</a>
+                    <a href="/about" class="btn btn-outline-gold" style="min-height:42px;">درباره ما و نوبت حضوری</a>
+                  </div>
+                </div>
+
+                <div class="glass-card" style="display:grid;gap:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                    <h3 style="margin:0;color:var(--sg-gold-bright);">آخرین سفارش‌ها</h3>
+                    <button type="button" class="filter-pill" data-jump-tab="orders">مشاهده همه ←</button>
+                  </div>
+                  <div id="ov-recent-orders" style="display:grid;gap:10px;"></div>
+                </div>
+              </section>
+
+              <!-- 2. Orders -->
+              <section class="profile-panel" data-tab-panel="orders" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                  <h2 style="margin:0;color:var(--sg-gold-bright);">سفارش‌ها، کد تحویل و فاکتور رسمی</h2>
+                  <div class="filter-pills" id="orders-filter-pills">
+                    <button type="button" class="filter-pill active" data-order-filter="all">همه</button>
+                    <button type="button" class="filter-pill" data-order-filter="paid">پرداخت‌شده</button>
+                    <button type="button" class="filter-pill" data-order-filter="pending">در انتظار پرداخت</button>
+                  </div>
+                </div>
+                <form id="acc-track-form" class="glass-card" style="padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                  <input id="acc-track-code" class="input sg-mono" style="flex:1;min-width:190px;min-height:42px;" type="text" dir="ltr" placeholder="SG-1405-4821 یا بارکد پستی..." autocomplete="off">
+                  <button type="submit" class="btn btn-gold" style="min-height:42px;padding:0 18px;">رهگیری زنده مرسوله</button>
+                </form>
+                <div id="acc-orders-list" style="display:grid;gap:14px;"></div>
+              </section>
+
+              <!-- 3. Portfolio -->
+              <section class="profile-panel" data-tab-panel="portfolio" hidden>
+                <div class="glass-card" style="display:grid;gap:16px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                    <div>
+                      <h2 style="margin:0;color:var(--sg-gold-bright);">پورتفوی شخصی طلا</h2>
+                      <small class="muted-dark" id="port-updated-at">نرخ خام لحظه‌ای طلاهای خریداری‌شده</small>
+                    </div>
+                    <span id="port-delta-value" class="status-pill success sg-num">+۰ تومان</span>
+                  </div>
+                  <div class="grid-3" style="gap:12px;">
+                    <div style="padding:14px;border-radius:12px;background:rgba(7,20,13,0.45);">
+                      <small class="muted-dark">مجموع وزن خالص</small>
+                      <div id="port-total-grams" class="price-toman sg-num">۰ گرم</div>
+                    </div>
+                    <div style="padding:14px;border-radius:12px;background:rgba(7,20,13,0.45);">
+                      <small class="muted-dark">ارزش خام زمان خرید</small>
+                      <div id="port-bought-value" class="price-toman sg-num">۰ تومان</div>
+                    </div>
+                    <div style="padding:14px;border-radius:12px;background:rgba(7,20,13,0.45);">
+                      <small class="muted-dark">ارزش خام امروز</small>
+                      <div id="port-live-value" class="price-toman sg-num">۰ تومان</div>
+                    </div>
+                  </div>
+                  <div id="port-items-list" style="display:grid;gap:10px;"></div>
+                </div>
+              </section>
+
+              <!-- 4. Bespoke Requests -->
+              <section class="profile-panel" data-tab-panel="bespoke" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                  <h2 style="margin:0;color:var(--sg-gold-bright);">سفارش‌های ساخت اختصاصی</h2>
+                  <a href="/atelier" class="btn btn-outline-gold" style="min-height:40px;">فرم سفارش اختصاصی</a>
+                </div>
+                <div id="acc-bespoke-list" style="display:grid;gap:12px;"></div>
+              </section>
+
+              <!-- 5. Addresses -->
+              <section class="profile-panel" data-tab-panel="addresses" hidden>
+                <div class="glass-card" style="display:grid;gap:16px;">
+                  <h2 style="margin:0;color:var(--sg-gold-bright);">آدرس‌های ثبت‌شده</h2>
+                  <div id="acc-addresses-list" style="display:grid;gap:10px;"></div>
+                  <form id="acc-address-form" style="display:grid;gap:12px;padding-top:14px;border-top:1px solid rgba(207,166,84,0.18);">
+                    <h3 style="margin:0;font-size:1rem;color:var(--sg-gold-bright);">افزودن آدرس جدید</h3>
+                    <div class="grid-2" style="gap:12px;">
+                      <div class="field">
+                        <label for="addr-label">عنوان آدرس</label>
+                        <input id="addr-label" class="input" type="text" placeholder="مثلاً منزل یا محل کار" required>
+                      </div>
+                      <div class="field">
+                        <label for="addr-postal">کد پستی ۱۰ رقمی *</label>
+                        <input id="addr-postal" class="input sg-mono" type="text" maxlength="10" dir="ltr" placeholder="5157913456" required>
+                      </div>
+                    </div>
+                    <div id="addr-postal-preview" hidden style="padding:10px 14px;border-radius:12px;background:rgba(24,71,46,0.45);font-size:0.84rem;"></div>
+                    <div class="field">
+                      <label for="addr-full">آدرس کامل</label>
+                      <input id="addr-full" class="input" type="text" placeholder="در صورت خالی بودن، از روی کد پستی تکمیل می‌شود">
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="justify-self:start;">استعلام کد پستی و افزودن آدرس</button>
+                  </form>
+                </div>
+              </section>
+
+              <!-- 6. Wishlist -->
+              <section class="profile-panel" data-tab-panel="wishlist" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                  <h2 style="margin:0;color:var(--sg-gold-bright);">فهرست علاقه‌مندی‌ها</h2>
+                  <a href="/collections" class="btn btn-outline-gold" style="min-height:40px;">افزودن از کلکسیون‌ها</a>
+                </div>
+                <div id="acc-wishlist-grid" class="grid-3"></div>
+              </section>
+
+              <!-- 7. Settings -->
+              <section class="profile-panel" data-tab-panel="settings" hidden>
+                <form id="acc-profile-form" class="glass-card" style="display:grid;gap:16px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                    <h2 style="margin:0;color:var(--sg-gold-bright);">مشخصات هویتی و سایز انگشتر</h2>
+                    <span id="prof-google-status" class="status-pill gold">...</span>
+                  </div>
+                  <div class="grid-2" style="gap:14px;">
+                    <div class="field">
+                      <label for="prof-fullname">نام و نام خانوادگی</label>
+                      <input id="prof-fullname" class="input" type="text" required>
+                    </div>
+                    <div class="field">
+                      <label for="prof-phone">شماره موبایل</label>
+                      <input id="prof-phone" class="input sg-mono" type="tel" dir="ltr">
+                    </div>
+                    <div class="field">
+                      <label for="prof-email">ایمیل</label>
+                      <input id="prof-email" class="input sg-mono" type="email" dir="ltr">
+                    </div>
+                    <div class="field">
+                      <label for="prof-national-id">کد ملی (جهت فاکتور رسمی و KYC)</label>
+                      <input id="prof-national-id" class="input sg-mono" type="text" maxlength="10" dir="ltr" placeholder="0013520849">
+                      <small id="prof-nid-hint" class="muted-dark" style="font-size:0.78rem;"></small>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="prof-ring-size">سایز انگشتر ثبت‌شده در پروفایل</label>
+                    <select id="prof-ring-size" class="select">
+                      <option value="50">۵۰ (قطر داخلی ~۱۵.۹ میلی‌متر)</option>
+                      <option value="52">۵۲ (قطر داخلی ~۱۶.۵ میلی‌متر)</option>
+                      <option value="54">۵۴ (قطر داخلی ~۱۷.۲ میلی‌متر)</option>
+                      <option value="56">۵۶ (قطر داخلی ~۱۷.۸ میلی‌متر)</option>
+                      <option value="58">۵۸ (قطر داخلی ~۱۸.۵ میلی‌متر)</option>
+                      <option value="60">۶۰ (قطر داخلی ~۱۹.۱ میلی‌متر)</option>
+                    </select>
+                    <small class="muted-dark" style="font-size:0.78rem;">راهنمای سریع: محیط انگشت را با نخ به میلی‌متر اندازه بگیرید (مثلاً ۵۴ میلی‌متر ≈ سایز ۵۴).</small>
+                  </div>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-gold">ذخیره اطلاعات پروفایل</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Guild Invoice Print Modal (fallback for legacy orders) -->
+    <div class="sg-modal-backdrop" id="acc-invoice-modal" aria-hidden="true">
+      <div class="sg-modal" style="width:min(100%,760px);" role="dialog" aria-modal="true" aria-label="فاکتور رسمی">
+        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <strong style="color:var(--sg-gold-bright);">فاکتور رسمی قابل چاپ اتحادیه طلا و جواهر</strong>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-gold" style="min-height:38px;padding:0 14px;" onclick="window.print()">چاپ / ذخیره PDF</button>
+            <button type="button" id="acc-invoice-close" class="icon-btn" aria-label="بستن">✕</button>
+          </div>
+        </div>
+        <div id="acc-invoice-body"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* SHADIGOLD (شادی گلد) — Design Tokens & Typography */
+:root {
+  --sg-emerald: #18472E; /* Emerald Velvet — Primary Brand Surface */
+  --sg-emerald-deep: #0E2C1C; /* Deep Forest — Dark Canvas & Hover */
+  --sg-emerald-soft: #245C3E; /* Botanical Emerald — Secondary Accent */
+  --sg-gold-bright: #F2DE9B; /* Champagne Highlight — Gold Foil Specular */
+  --sg-gold: #CFA654; /* Shadi Gold — Signature Metallic Foil */
+  --sg-gold-antique: #9C742B; /* Antique Brass — Mid-Tone Foil & Text Accent */
+  --sg-gold-shadow: #6E4E18; /* Burnished Bronze — Deep Bevel Shadow */
+  --sg-ivory: #F8F6F1; /* Pearl Ivory — Primary Light Canvas */
+  --sg-pearl: #EFEAE0; /* Warm Alabaster — Subtle Section Surface */
+  --sg-rule: #DED7C9; /* Hairline Sand — Dividers & Borders */
+  --sg-ink: #142019; /* Obsidian Pine — Primary Text */
+  --sg-ink-muted: #526158; /* Slate Pine — Secondary Text */
+  --sg-gold-foil-gradient: linear-gradient(135deg, #F6E7B8 0%, #D4AA57 34%, #A97F2E 66%, #F0D992 100%);
+  --sg-font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --sg-font-editorial: "Cormorant Garamond", Georgia, serif;
+  --sg-font-sans: "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+  --sg-font-persian: "Vazirmatn", system-ui, sans-serif;
+  --sg-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.sg-font-display { font-family: var(--sg-font-display); }
+.sg-font-editorial { font-family: var(--sg-font-editorial); }
+.sg-font-persian { font-family: var(--sg-font-persian); }
+.sg-font-mono { font-family: var(--sg-font-mono); font-variant-numeric: tabular-nums; }
+
+.sg-gold-text {
+  background: var(--sg-gold-foil-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -1,0 +1,327 @@
+{
+  "brand": {
+    "englishName": "SHADIGOLD",
+    "persianName": "شادی گلد",
+    "taglineEnglish": "Fine Gold & Jewelry Gallery",
+    "servicesPersian": [
+      "ساخت و طراحی",
+      "بروزترین طلا و جواهرات",
+      "کادویی و فانتزی"
+    ],
+    "servicesEnglish": [
+      "Custom Design & Craft",
+      "Modern Gold & Fine Jewelry",
+      "Gift & Fantasy Collections"
+    ],
+    "instagramHandle": "shadi__goldgallery",
+    "instagramUrl": "https://instagram.com/shadi__goldgallery",
+    "phoneDisplayPersian": "۰۹۱۴ ۹۱۴ ۵۹۴۲",
+    "phoneDisplayLatin": "+98 914 914 5942",
+    "ownerNotePersian": "رنجبر خطیب",
+    "addressLine1Persian": "تبریز، نصف راه، کوی اشکان",
+    "addressLine2Persian": "مجتمع کوه نور، طبقه منفی یک، پلاک ۴۰",
+    "addressEnglish": "Unit 40, Floor -1, Kouh-e Nour Complex, Ashkan St, Nesf-e Rah, Tabriz",
+    "city": "Tabriz, Iran"
+  },
+  "colors": [
+    {
+      "id": "emerald-velvet",
+      "name": "Emerald Velvet",
+      "role": "Primary Brand Surface",
+      "group": "Primary",
+      "hex": "#18472E",
+      "cssVar": "--sg-emerald",
+      "usage": "Business card front, hero panels, footer, primary buttons on ivory.",
+      "rgb": "rgb(24, 71, 46)",
+      "hsl": "hsl(148, 49%, 19%)"
+    },
+    {
+      "id": "emerald-deep",
+      "name": "Deep Forest",
+      "role": "Dark Canvas & Hover",
+      "group": "Primary",
+      "hex": "#0E2C1C",
+      "cssVar": "--sg-emerald-deep",
+      "usage": "Dark presentation backgrounds, button hover state, card edge shading.",
+      "rgb": "rgb(14, 44, 28)",
+      "hsl": "hsl(148, 52%, 11%)"
+    },
+    {
+      "id": "emerald-soft",
+      "name": "Botanical Emerald",
+      "role": "Secondary Accent",
+      "group": "Primary",
+      "hex": "#245C3E",
+      "cssVar": "--sg-emerald-soft",
+      "usage": "Subtle borders on dark surfaces, secondary icon accents, hover rings.",
+      "rgb": "rgb(36, 92, 62)",
+      "hsl": "hsl(148, 44%, 25%)"
+    },
+    {
+      "id": "gold-foil-bright",
+      "name": "Champagne Highlight",
+      "role": "Gold Foil Specular",
+      "group": "Gold Foil",
+      "hex": "#F2DE9B",
+      "cssVar": "--sg-gold-bright",
+      "usage": "Top specular stop of foil gradients and light text on deep emerald.",
+      "rgb": "rgb(242, 222, 155)",
+      "hsl": "hsl(46, 77%, 78%)"
+    },
+    {
+      "id": "champagne-gold",
+      "name": "Shadi Gold",
+      "role": "Signature Metallic Foil",
+      "group": "Gold Foil",
+      "hex": "#CFA654",
+      "cssVar": "--sg-gold",
+      "usage": "Primary emblem, Persian calligraphy, active tab accents, 3D logo finish.",
+      "rgb": "rgb(207, 166, 84)",
+      "hsl": "hsl(40, 56%, 57%)"
+    },
+    {
+      "id": "antique-gold",
+      "name": "Antique Brass",
+      "role": "Mid-Tone Foil & Text Accent",
+      "group": "Gold Foil",
+      "hex": "#9C742B",
+      "cssVar": "--sg-gold-antique",
+      "usage": "Lower foil gradient stop, accessible gold rules & labels on pearl ivory.",
+      "rgb": "rgb(156, 116, 43)",
+      "hsl": "hsl(39, 57%, 39%)"
+    },
+    {
+      "id": "gold-shadow",
+      "name": "Burnished Bronze",
+      "role": "Deep Bevel Shadow",
+      "group": "Gold Foil",
+      "hex": "#6E4E18",
+      "cssVar": "--sg-gold-shadow",
+      "usage": "3D bevel shadow tones and dark-edge engraving on ivory backgrounds.",
+      "rgb": "rgb(110, 78, 24)",
+      "hsl": "hsl(38, 64%, 26%)"
+    },
+    {
+      "id": "pearl-ivory",
+      "name": "Pearl Ivory",
+      "role": "Primary Light Canvas",
+      "group": "Neutrals",
+      "hex": "#F8F6F1",
+      "cssVar": "--sg-ivory",
+      "usage": "Main website canvas, back of business card, crisp negative space.",
+      "rgb": "rgb(248, 246, 241)",
+      "hsl": "hsl(43, 33%, 96%)"
+    },
+    {
+      "id": "warm-alabaster",
+      "name": "Warm Alabaster",
+      "role": "Subtle Section Surface",
+      "group": "Neutrals",
+      "hex": "#EFEAE0",
+      "cssVar": "--sg-pearl",
+      "usage": "Secondary bands, icon tiles, quiet recessed surface frames.",
+      "rgb": "rgb(239, 234, 224)",
+      "hsl": "hsl(40, 32%, 91%)"
+    },
+    {
+      "id": "hairline-sand",
+      "name": "Hairline Sand",
+      "role": "Dividers & Borders",
+      "group": "Neutrals",
+      "hex": "#DED7C9",
+      "cssVar": "--sg-rule",
+      "usage": "1px structural hairlines separating sections, tables, and asset plates.",
+      "rgb": "rgb(222, 215, 201)",
+      "hsl": "hsl(40, 24%, 83%)"
+    },
+    {
+      "id": "obsidian-ink",
+      "name": "Obsidian Pine",
+      "role": "Primary Text",
+      "group": "Neutrals",
+      "hex": "#142019",
+      "cssVar": "--sg-ink",
+      "usage": "Headings and body copy on light ivory and alabaster surfaces.",
+      "rgb": "rgb(20, 32, 25)",
+      "hsl": "hsl(145, 23%, 10%)"
+    },
+    {
+      "id": "muted-sage-ink",
+      "name": "Slate Pine",
+      "role": "Secondary Text",
+      "group": "Neutrals",
+      "hex": "#526158",
+      "cssVar": "--sg-ink-muted",
+      "usage": "Captions, metadata, helper copy, and inactive navigation links.",
+      "rgb": "rgb(82, 97, 88)",
+      "hsl": "hsl(144, 8%, 35%)"
+    }
+  ],
+  "goldFoilGradient": [
+    {
+      "offset": "0%",
+      "color": "#F6E7B8"
+    },
+    {
+      "offset": "34%",
+      "color": "#D4AA57"
+    },
+    {
+      "offset": "66%",
+      "color": "#A97F2E"
+    },
+    {
+      "offset": "100%",
+      "color": "#F0D992"
+    }
+  ],
+  "fonts": [
+    {
+      "id": "cinzel",
+      "role": "Display & Logo Wordmark",
+      "family": "Cinzel",
+      "cssClass": "font-display",
+      "weights": "400 · 500 · 600 · 700",
+      "script": "Latin",
+      "sample": "SHADIGOLD",
+      "note": "Roman classical serif matching the sculpted uppercase emblem stamped on the velvet card.",
+      "googleFontsUrl": "https://fonts.google.com/specimen/Cinzel"
+    },
+    {
+      "id": "cormorant",
+      "role": "Editorial Serif Headings",
+      "family": "Cormorant Garamond",
+      "cssClass": "font-editorial",
+      "weights": "500 · 600 · Italic",
+      "script": "Latin",
+      "sample": "Crafted in Tabriz for enduring brilliance",
+      "note": "High-contrast refined serif for campaign titles, collection stories, and pull quotes.",
+      "googleFontsUrl": "https://fonts.google.com/specimen/Cormorant+Garamond"
+    },
+    {
+      "id": "plus-jakarta",
+      "role": "Body & Interface Sans",
+      "family": "Plus Jakarta Sans",
+      "cssClass": "font-sans",
+      "weights": "400 · 500 · 600 · 700",
+      "script": "Latin",
+      "sample": "18K yellow gold solitaire rings, bespoke bridal suites, and modern gift pieces.",
+      "note": "Clean geometric grotesque for crisp readability across product grids, buttons, and menus.",
+      "googleFontsUrl": "https://fonts.google.com/specimen/Plus+Jakarta+Sans"
+    },
+    {
+      "id": "vazirmatn",
+      "role": "Persian Primary Typography",
+      "family": "Vazirmatn",
+      "cssClass": "font-persian",
+      "weights": "400 · 500 · 600 · 700",
+      "script": "Persian",
+      "sample": "ساخت و طراحی بروزترین طلا و جواهرات — کادویی و فانتزی",
+      "note": "Balanced Persian/Arabic neo-grotesque for RTL addresses, product specs, and bilingual copy.",
+      "googleFontsUrl": "https://fonts.google.com/specimen/Vazirmatn"
+    },
+    {
+      "id": "jetbrains-mono",
+      "role": "Specs, Weights & Hex Codes",
+      "family": "JetBrains Mono",
+      "cssClass": "font-mono-code",
+      "weights": "400 · 500",
+      "script": "Numerals & Code",
+      "sample": "18K · 750 · #CFA654 · 4.28g",
+      "note": "Tabular numerals for gold karat weights, gram pricing, CSS tokens, and SVG code snippets.",
+      "googleFontsUrl": "https://fonts.google.com/specimen/JetBrains+Mono"
+    }
+  ],
+  "threeD": {
+    "metals": [
+      {
+        "id": "yellow-gold",
+        "label": "18K Yellow Gold",
+        "hex": "#D8AD4E",
+        "roughness": 0.16,
+        "metalness": 0.98,
+        "accentHex": "#F3E0A4",
+        "swatch": "linear-gradient(135deg, #F6E6B0 0%, #D4A43F 50%, #9A6F1F 100%)"
+      },
+      {
+        "id": "champagne-gold",
+        "label": "Champagne Foil",
+        "hex": "#E0C792",
+        "roughness": 0.2,
+        "metalness": 0.95,
+        "accentHex": "#FAF0D1",
+        "swatch": "linear-gradient(135deg, #FCF3D9 0%, #D9BC82 55%, #A58954 100%)"
+      },
+      {
+        "id": "rose-gold",
+        "label": "Rose Gold",
+        "hex": "#D69984",
+        "roughness": 0.17,
+        "metalness": 0.96,
+        "accentHex": "#F4CEC0",
+        "swatch": "linear-gradient(135deg, #F7D7CA 0%, #D29079 55%, #9B604C 100%)"
+      },
+      {
+        "id": "platinum",
+        "label": "Platinum",
+        "hex": "#DDE2E6",
+        "roughness": 0.12,
+        "metalness": 0.99,
+        "accentHex": "#FFFFFF",
+        "swatch": "linear-gradient(135deg, #FFFFFF 0%, #CFD5DB 55%, #8D969E 100%)"
+      }
+    ],
+    "gemstones": [
+      {
+        "id": "diamond",
+        "label": "Diamond",
+        "color": "#F7FBFF",
+        "attenuation": "#DDEFFF",
+        "emissiveTint": "#CBE6FF",
+        "ior": 2.417,
+        "swatch": "radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DCEEFF 45%, #8EAEC8 100%)",
+        "fireIntensity": 1
+      },
+      {
+        "id": "emerald",
+        "label": "Emerald",
+        "color": "#199A5B",
+        "attenuation": "#0C5D35",
+        "emissiveTint": "#36DF89",
+        "ior": 1.577,
+        "swatch": "radial-gradient(circle at 35% 30%, #74F2B3 0%, #199A5B 50%, #0A4024 100%)",
+        "fireIntensity": 0.85
+      },
+      {
+        "id": "sapphire",
+        "label": "Sapphire",
+        "color": "#2563C9",
+        "attenuation": "#103175",
+        "emissiveTint": "#5B9BFF",
+        "ior": 1.77,
+        "swatch": "radial-gradient(circle at 35% 30%, #9BC1FF 0%, #2563C9 50%, #0D255B 100%)",
+        "fireIntensity": 0.9
+      },
+      {
+        "id": "ruby",
+        "label": "Ruby",
+        "color": "#C72347",
+        "attenuation": "#6B0D21",
+        "emissiveTint": "#FF5B7D",
+        "ior": 1.77,
+        "swatch": "radial-gradient(circle at 35% 30%, #FF96AC 0%, #C72347 50%, #5B0B1D 100%)",
+        "fireIntensity": 0.9
+      },
+      {
+        "id": "champagne-diamond",
+        "label": "Champagne",
+        "color": "#F3D299",
+        "attenuation": "#B6863E",
+        "emissiveTint": "#FFE3A8",
+        "ior": 2.417,
+        "swatch": "radial-gradient(circle at 35% 30%, #FFF3D4 0%, #DFB36B 52%, #8F6526 100%)",
+        "fireIntensity": 0.95
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>فاکتور رسمی و مهر دیجیتال | شادی گلد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; }
+      .invoice-paper { box-shadow: none !important; border-radius: 0 !important; }
+    }
+  </style>
+</head>
+<body data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="invoice">
+    <section class="section-dark" style="padding-top:36px;">
+      <div class="container" style="max-width:1020px;">
+        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+          <div>
+            <span class="sg-display sg-gold-text" style="font-size:0.84rem;letter-spacing:0.2em;">OFFICIAL GUILD RECEIPT · QR VERIFIED</span>
+            <h1 style="margin:4px 0 0;font-size:1.5rem;">فاکتور رسمی فروش طلا و جواهر (قابل چاپ A4)</h1>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" onclick="window.print()">چاپ / ذخیره PDF رسمی</button>
+            <a href="/account" class="btn btn-outline-gold">بازگشت به پروفایل</a>
+          </div>
+        </div>
+        <div id="official-invoice-sheet"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

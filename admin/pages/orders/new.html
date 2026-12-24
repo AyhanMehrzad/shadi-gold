@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سفارشات و پیک VIP تبریز | پنل ادمین شادی‌گلد</title>
+  <link rel="stylesheet" href="../../assets/css/vazirmatn.css">
+  <link rel="stylesheet" href="../../assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-root="../../" data-page="orders-new" data-title="مدیریت سفارشات و پیک VIP تبریز" data-subtitle="تغییر وضعیت مراحل ارسال، تخصیص سفیر و تأیید کد تحویل ۴ رقمی خریدار">
+  <main class="page-content" data-app-shell>
+    <section class="card reveal" style="--delay: 150ms">
+      <div class="section-head">
+        <div><h2>صف پردازش و ارسال سفارش‌ها</h2><p>بروزرسانی وضعیت در اینجا بلافاصله روی نقشه زنده صفحه رهگیری مشتری (SSE) نمایش داده می‌شود.</p></div>
+      </div>
+      <div class="toolbar mb-1">
+        <div class="field">
+          <label for="order-search">جست‌وجوی سفارش</label>
+          <input class="input" id="order-search" type="search" placeholder="کد سفارش، نام مشتری، شهر..." data-table-search="#new-orders">
+        </div>
+        <div class="field">
+          <label for="order-status">وضعیت</label>
+          <select class="select" id="order-status" data-table-filter="#new-orders">
+            <option value="">همه وضعیت‌ها</option>
+            <option value="pending_review">در انتظار بررسی</option>
+            <option value="confirmed">تأیید‌شده</option>
+            <option value="crafting_packed">پلمپ‌شده</option>
+            <option value="in_transit">در مسیر</option>
+            <option value="out_for_delivery">تحویل به پیک</option>
+            <option value="delivered">تحویل‌شده</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table responsive" id="new-orders">
+          <thead><tr><th>سفارش / بارکد</th><th>مشتری</th><th>مبلغ</th><th>روش ارسال</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+          <tbody id="admin-orders-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="dispatch-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head"><h2 id="dispatch-order-title">مدیریت ارسال</h2><button class="action-btn" type="button" aria-label="بستن" data-modal-close><i class="fas fa-times"></i></button></div>
+      <form id="dispatch-form" class="form-grid mb-2">
+        <div class="field">
+          <label for="dispatch-status">مرحله ارسال *</label>
+          <select class="select" id="dispatch-status">
+            <option value="pending_review">۱. ثبت سفارش</option>
+            <option value="confirmed">۲. تأیید و کنترل عیار</option>
+            <option value="crafting_packed">۳. بسته‌بندی مخمل و پلمپ</option>
+            <option value="in_transit">۴. خروج از کوه نور</option>
+            <option value="out_for_delivery">۵. پیک در محدوده مقصد</option>
+            <option value="delivered">۶. تحویل نهایی</option>
+          </select>
+        </div>
+        <div class="field"><label for="dispatch-courier">نام پیک VIP / سرویس</label><input class="input" id="dispatch-courier"></div>
+        <div class="field"><label for="dispatch-eta">زمان تقریبی رسیدن (ETA)</label><input class="input" id="dispatch-eta" placeholder="مثلاً حدود ۳۰ دقیقه دیگر"></div>
+        <div class="field"><label for="dispatch-location">موقعیت فعلی مرسوله</label><input class="input" id="dispatch-location" placeholder="مثلاً آبرسان، تبریز"></div>
+        <div class="field field-full"><label for="dispatch-note">توضیح برای مشتری</label><input class="input" id="dispatch-note" placeholder="یادداشت ایستگاه رهگیری"></div>
+        <div class="field field-full"><button class="btn btn-primary" type="submit" style="width:100%;">ثبت و ارسال لحظه‌ای به صفحه مشتری</button></div>
+      </form>
+
+      <div style="padding-top:1rem;border-top:1px solid var(--line);">
+        <h3 style="margin:0 0 .6rem;font-size:.95rem;color:var(--accent-soft);">تأیید نهایی تحویل با کد امنیتی ۴ رقمی مشتری</h3>
+        <div class="toolbar">
+          <input class="input" id="dispatch-delivery-otp" dir="ltr" maxlength="4" placeholder="کد ۴ رقمی (مثلاً 7492)" style="flex:1;">
+          <button class="btn btn-secondary" type="button" id="dispatch-otp-btn">تأیید تحویل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

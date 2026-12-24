@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" fill="none">
+  <defs>
+    <linearGradient id="sgFaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E7B8"/>
+      <stop offset="35%" stop-color="#D4AA57"/>
+      <stop offset="68%" stop-color="#A67C2B"/>
+      <stop offset="100%" stop-color="#F0D992"/>
+    </linearGradient>
+  </defs>
+  <text x="210" y="96" text-anchor="middle" direction="rtl" fill="url(#sgFaGrad)" font-family="'Vazirmatn', system-ui, sans-serif" font-size="68" font-weight="700" letter-spacing="1">شادی گلد</text>
+  <g fill="url(#sgFaGrad)">
+    <path d="M 332 116 C 282 142, 194 152, 86 146 C 148 136, 246 126, 332 116 Z"/>
+    <circle cx="210" cy="147" r="2.2" opacity="0.85"/>
+  </g>
+  <text x="210" y="178" text-anchor="middle" fill="url(#sgFaGrad)" font-family="'Cinzel', Georgia, serif" font-size="13.5" font-weight="500" letter-spacing="6" opacity="0.9">SHADIGOLD GALLERY</text>
+</svg>

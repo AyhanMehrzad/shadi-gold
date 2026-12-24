@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" fill="none">
+  <defs>
+    <linearGradient id="sgDiamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E7B8"/>
+      <stop offset="35%" stop-color="#D4AA57"/>
+      <stop offset="68%" stop-color="#A67C2B"/>
+      <stop offset="100%" stop-color="#F0D992"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#sgDiamGrad)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 62.24,26.00 L 137.76,26.00 Q 147.20,26.00 154.28,33.08 L 177.88,60.22 Q 184.96,68.48 177.88,77.92 L 111.80,142.82 Q 100.00,152.26 88.20,142.82 L 22.12,77.92 Q 15.04,68.48 22.12,60.22 L 45.72,33.08 Q 52.80,26.00 62.24,26.00 Z" stroke-width="11.21"/>
+    <path d="M 64.60,42.52 L 135.40,42.52 L 163.72,70.84 L 100.00,134.56 L 36.28,70.84 Z" stroke-width="4.48"/>
+    <line x1="36.28" y1="70.84" x2="163.72" y2="70.84" stroke-width="4.01"/>
+    <polyline points="64.60,42.52 77.58,70.84 100.00,42.52 122.42,70.84 135.40,42.52" stroke-width="3.78"/>
+    <polyline points="36.28,70.84 69.32,56.68 100.00,70.84 130.68,56.68 163.72,70.84" stroke-width="2.83"/>
+    <line x1="77.58" y1="70.84" x2="100.00" y2="134.56" stroke-width="3.78"/>
+    <line x1="122.42" y1="70.84" x2="100.00" y2="134.56" stroke-width="3.78"/>
+    <line x1="100.00" y1="70.84" x2="100.00" y2="134.56" stroke-width="3.30"/>
+    <line x1="55.16" y1="70.84" x2="100.00" y2="134.56" stroke-width="2.60"/>
+    <line x1="144.84" y1="70.84" x2="100.00" y2="134.56" stroke-width="2.60"/>
+  </g>
+  <path d="M 100 6 L 103 15 L 112 18 L 103 21 L 100 30 L 97 21 L 88 18 L 97 15 Z" fill="url(#sgDiamGrad)" opacity="0.85"/>
+  <path d="M 176 28 L 178 34 L 184 36 L 178 38 L 176 44 L 174 38 L 168 36 L 174 34 Z" fill="url(#sgDiamGrad)" opacity="0.7"/>
+  <path d="M 24 38 L 26 43 L 31 45 L 26 47 L 24 52 L 22 47 L 17 45 L 22 43 Z" fill="url(#sgDiamGrad)" opacity="0.65"/>
+</svg>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>تسویه‌حساب و قفل نرخ طلا | شادی گلد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="checkout">
+    <section class="section-dark" style="padding-top:40px;">
+      <div class="container">
+        <div id="chk-empty" hidden class="glass-card" style="text-align:center;padding:56px 24px;max-width:520px;margin:auto;display:grid;gap:14px;justify-items:center;">
+          <h1>کیف خرید شما خالی است</h1>
+          <a href="/collections" class="btn btn-gold">بازگشت به کلکسیون‌ها</a>
+        </div>
+
+        <div id="chk-main" style="display:grid;gap:24px;">
+          <div class="section-head">
+            <div>
+              <h1 style="margin:0;">تکمیل خرید با قفل ۱۵ دقیقه‌ای نرخ طلا</h1>
+              <p class="muted-dark">نرخ طلای سفارش شما به صورت قطعی قفل شد تا نوسانات بازار در حین پرداخت تغییری ایجاد نکند.</p>
+            </div>
+            <div class="glass-card" style="padding:12px 20px;border-color:var(--sg-gold);display:flex;align-items:center;gap:12px;">
+              <span>زمان باقیمانده قفل قیمت:</span>
+              <strong id="chk-lock-timer" class="sg-mono sg-gold-text" style="font-size:1.3rem;">۱۵:۰۰</strong>
+            </div>
+          </div>
+
+          <form id="chk-form" class="grid-2" style="gap:28px;align-items:start;">
+            <div style="display:grid;gap:20px;">
+              <div class="glass-card" style="display:grid;gap:14px;">
+                <h2 style="margin:0;color:var(--sg-gold-bright);">۱. مشخصات تحویل‌گیرنده و فاکتور رسمی</h2>
+                <div class="grid-2" style="gap:12px;">
+                  <div class="field">
+                    <label for="chk-name">نام و نام خانوادگی *</label>
+                    <input id="chk-name" class="input" type="text" required>
+                  </div>
+                  <div class="field">
+                    <label for="chk-phone">شماره موبایل (جهت دریافت کد تحویل پیک) *</label>
+                    <input id="chk-phone" class="input sg-mono" type="tel" dir="ltr" required>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="chk-nid">کد ملی ۱۰ رقمی <span id="chk-nid-required-badge" hidden class="status-pill gold">الزامی برای سفارش‌های بالای ۵۰ میلیون</span></label>
+                  <input id="chk-nid" class="input sg-mono" type="text" maxlength="10" placeholder="برای صدور فاکتور رسمی اتحادیه">
+                </div>
+              </div>
+
+              <div class="glass-card" style="display:grid;gap:14px;">
+                <h2 style="margin:0;color:var(--sg-gold-bright);">۲. شناسایی موقعیت با کد پستی و روش ارسال</h2>
+                <div style="display:flex;gap:10px;align-items:end;">
+                  <div class="field" style="flex:1;">
+                    <label for="chk-postal">کد پستی ۱۰ رقمی (مثلاً 5157913456 برای ولیعصر تبریز)</label>
+                    <input id="chk-postal" class="input sg-mono" type="text" maxlength="10" placeholder="5173812345">
+                  </div>
+                  <button type="button" id="chk-lookup-btn" class="btn btn-outline-gold">شناسایی محدوده</button>
+                </div>
+                <div id="chk-geo-banner" hidden class="status-pill success" style="border-radius:10px;padding:10px 14px;justify-self:stretch;"></div>
+                <div class="field">
+                  <label for="chk-address">نشانی دقیق پستی *</label>
+                  <textarea id="chk-address" class="textarea" style="min-height:80px;" placeholder="خیابان، کوچه، پلاک، واحد..."></textarea>
+                </div>
+                <div id="chk-shipping-options" style="display:grid;gap:10px;"></div>
+                <div id="chk-pickup-slot-wrap" hidden class="field">
+                  <label for="chk-pickup-slot">انتخاب بازه زمانی تحویل حضوری (مجتمع کوه نور، طبقه منفی یک، پلاک ۴۰)</label>
+                  <select id="chk-pickup-slot" class="select">
+                    <option value="امروز · ۱۷:۰۰ تا ۱۹:۰۰">امروز · ۱۷:۰۰ تا ۱۹:۰۰</option>
+                    <option value="امروز · ۱۹:۰۰ تا ۲۰:۳۰">امروز · ۱۹:۰۰ تا ۲۰:۳۰</option>
+                    <option value="فردا · ۱۱:۰۰ تا ۱۳:۰۰">فردا · ۱۱:۰۰ تا ۱۳:۰۰</option>
+                    <option value="فردا · ۱۷:۰۰ تا ۱۹:۰۰">فردا · ۱۷:۰۰ تا ۱۹:۰۰</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="glass-card" style="display:grid;gap:14px;">
+                <h2 style="margin:0;color:var(--sg-gold-bright);">۳. روش پرداخت (درگاه زیبال یا کارت به کارت)</h2>
+                <div class="grid-2" style="gap:10px;">
+                  <label class="glass-card" style="padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+                    <input type="radio" name="paymentGateway" value="zibal" checked style="accent-color:var(--sg-gold);">
+                    <div>
+                      <strong style="color:var(--sg-gold-bright);display:block;">درگاه آنلاین زیبال (Zibal)</strong>
+                      <small style="opacity:0.75;">پرداخت آنی شاپرکی + صدور فوری فاکتور رسمی و QR</small>
+                    </div>
+                  </label>
+                  <label class="glass-card" style="padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+                    <input type="radio" name="paymentGateway" value="card_to_card" style="accent-color:var(--sg-gold);">
+                    <div>
+                      <strong style="color:var(--sg-gold-bright);display:block;">کارت به کارت بانکی</strong>
+                      <small style="opacity:0.75;">واریز مستقیم + آپلود رسید و بررسی واحد مالی</small>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Card-to-Card Receipt Upload Panel -->
+                <div id="chk-c2c-panel" hidden class="glass-card" style="background:rgba(7,20,13,0.85);display:grid;gap:12px;border-color:var(--sg-gold);">
+                  <div style="font-size:0.88rem;line-height:1.8;">
+                    <div>شماره کارت مقصد: <strong id="c2c-dest-card" class="sg-mono" dir="ltr" style="color:var(--sg-gold-bright);">...</strong></div>
+                    <div>به نام: <strong id="c2c-dest-holder">...</strong></div>
+                    <div>شماره شبا: <span id="c2c-dest-iban" class="sg-mono" dir="ltr" style="font-size:0.8rem;">...</span></div>
+                  </div>
+                  <div class="grid-2" style="gap:10px;">
+                    <div class="field">
+                      <label for="c2c-tracking-code">شماره پیگیری / ارجاع واریز *</label>
+                      <input id="c2c-tracking-code" class="input sg-mono" type="text" placeholder="مثلاً 884219504">
+                    </div>
+                    <div class="field">
+                      <label for="c2c-last4">۴ رقم آخر کارت مبدأ</label>
+                      <input id="c2c-last4" class="input sg-mono" type="text" maxlength="4" placeholder="1234">
+                    </div>
+                  </div>
+                  <div class="grid-2" style="gap:10px;">
+                    <div class="field">
+                      <label for="c2c-date">تاریخ واریز</label>
+                      <input id="c2c-date" class="input" type="text" placeholder="۱۴۰۵/۱۰/۰۳">
+                    </div>
+                    <div class="field">
+                      <label for="c2c-receipt-file">تصویر رسید واریز (پیش‌پر خودکار شماره پیگیری)</label>
+                      <input id="c2c-receipt-file" class="input" type="file" accept="image/*">
+                    </div>
+                  </div>
+                  <img id="c2c-receipt-preview" hidden alt="پیش‌نمایش رسید" style="max-height:160px;border-radius:10px;border:1px solid var(--sg-dark-border);">
+                </div>
+              </div>
+            </div>
+
+            <aside class="glass-card" style="display:grid;gap:14px;position:sticky;top:96px;">
+              <h2 style="margin:0;color:var(--sg-gold-bright);">خلاصه فاکتور قفل‌شده</h2>
+              <div id="chk-items-list" style="display:grid;gap:10px;"></div>
+              <div id="chk-tax-rule" class="status-pill success" style="border-radius:10px;padding:8px 12px;font-size:0.76rem;">مالیات فقط بر اجرت و سود فروشنده محاسبه می‌شود.</div>
+              <div style="display:grid;gap:8px;font-size:0.9rem;">
+                <div style="display:flex;justify-content:space-between;"><span>جمع کالا (طلا + اجرت + سود):</span><span id="chk-subtotal" class="sg-num">...</span></div>
+                <div style="display:flex;justify-content:space-between;"><span>مالیات بر ارزش افزوده:</span><span id="chk-vat" class="sg-num">...</span></div>
+                <div style="display:flex;justify-content:space-between;"><span>هزینه ارسال بیمه‌شده:</span><span id="chk-shipping-fee" class="sg-num">...</span></div>
+                <hr style="border:0;border-top:1px solid rgba(207,166,84,0.28);">
+                <div style="display:flex;justify-content:space-between;font-size:1.2rem;color:var(--sg-gold-bright);">
+                  <strong>مبلغ قابل پرداخت:</strong><strong id="chk-total" class="sg-num">...</strong>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width:100%;">پرداخت نهایی و دریافت کد رهگیری زنده</button>
+              <small style="opacity:0.72;text-align:center;">تمامی مرسولات تا لحظه احراز کد تحویل ۴ رقمی تحت پوشش بیمه کامل شادی‌گلد هستند.</small>
+            </aside>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

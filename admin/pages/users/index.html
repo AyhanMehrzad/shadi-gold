@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدیریت کاربران | پنل ادمین شادی‌گلد</title>
+  <link rel="stylesheet" href="../../assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../assets/css/vazirmatn.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-root="../../" data-page="users-list" data-title="مدیریت مشتریان و کاربران" data-subtitle="نمایش حساب‌های OTP و گوگل، سایز انگشتر و جمع خرید">
+  <main class="page-content" data-app-shell>
+    <section class="card reveal" style="--delay: 120ms">
+      <div class="section-head"><div><h2>فهرست کاربران شادی‌گلد</h2><p>جست‌وجو و مدیریت وضعیت حساب‌ها</p></div></div>
+      <div class="toolbar mb-1">
+        <div class="field"><label for="user-search">جست‌وجوی کاربر</label><input class="input" id="user-search" type="search" placeholder="نام، موبایل یا ایمیل..." data-table-search="#users-table"></div>
+        <div class="field"><label for="user-status">وضعیت حساب</label><select class="select" id="user-status" data-table-filter="#users-table"><option value="">همه</option><option value="active">فعال</option><option value="blocked">مسدود</option></select></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table responsive" id="users-table">
+          <thead><tr><th>کاربر / سایز</th><th>موبایل / ایمیل</th><th>نقش</th><th>خرید کل</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+          <tbody id="admin-users-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

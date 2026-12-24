@@ -29,11 +29,15 @@ desktop.ini
 *.swo
 *~
 
-# Database dumps & local SQLite
+# Database dumps, local SQLite & runtime files
 *.sql.gz
 *.sqlite
 *.sqlite3
+*.sqlite-shm
+*.sqlite-wal
 *.db
+data/*.pid
+data/*.log
 
 # Redundant extracted icon archive (already extracted to Fonts/, PNGs/, SVGs/, SVGs Flat/)
 phosphor-icons.zip

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>استودیوی سه‌بعدی محصول | شادی گلد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="product">
+    <section class="section-dark" style="padding-top:36px;">
+      <div class="container">
+        <div style="margin-bottom:20px;font-size:0.88rem;color:rgba(248,246,241,0.72);">
+          <a href="/">صفحه اصلی</a> / <a href="/collections">کلکسیون‌ها</a> / <span id="prod-sku" class="sg-mono">...</span>
+        </div>
+
+        <div class="grid-2" style="gap:32px;align-items:start;">
+          <!-- Interactive 3D Viewport -->
+          <div>
+            <div class="hero-3d-stage" style="height:clamp(420px,58vh,560px);">
+              <div id="product-3d-canvas" class="three-canvas-host" aria-label="مدل سه‌بعدی محصول"></div>
+              <div class="stage-overlay-controls">
+                <span class="stage-pill">برای چرخش ۳۶۰ درجه بکشید</span>
+                <button type="button" id="prod-explode-btn" class="stage-pill" style="color:var(--sg-gold-bright);font-weight:600;">
+                  نمایش اجزای نگین و پایه
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Specs, Metal/Gem Customizer & Transparent Live Price Breakdown -->
+          <div style="display:grid;gap:18px;">
+            <div>
+              <p id="prod-title-en" class="sg-display sg-gold-text" style="margin:0 0 6px;font-size:0.9rem;letter-spacing:0.18em;">...</p>
+              <h1 id="prod-title-fa" style="margin:0 0 10px;font-size:clamp(1.5rem,2.8vw,2.15rem);">در حال بارگذاری...</h1>
+              <p id="prod-desc" class="muted-dark" style="margin:0;"></p>
+            </div>
+
+            <div class="glass-card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;">
+              <div>
+                <small style="opacity:0.7;">وزن خالص طلا</small>
+                <div id="prod-weight" class="sg-num" style="font-weight:700;color:var(--sg-gold-bright);">...</div>
+              </div>
+              <div>
+                <small style="opacity:0.7;">عیار استاندارد</small>
+                <div id="prod-karat" class="sg-num" style="font-weight:700;">...</div>
+              </div>
+              <div>
+                <small style="opacity:0.7;">وضعیت موجودی</small>
+                <div id="prod-stock" style="font-weight:600;color:#6ee7b7;font-size:0.86rem;">...</div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="display:grid;gap:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span>رنگ و آلیاژ طلا: <strong id="prod-metal-label" style="color:var(--sg-gold-bright);"></strong></span>
+                <div id="prod-metal-swatches" class="swatch-row"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span>نگین کانونی در پیش‌نمایش سه‌بعدی: <strong id="prod-gem-label" style="color:var(--sg-gold-bright);"></strong></span>
+                <div id="prod-gem-swatches" class="swatch-row"></div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="prod-ring-size">سایز / اندازه (<button type="button" id="open-size-calibrator" style="color:var(--sg-gold-bright);text-decoration:underline;">سنجشگر سایز موبایل</button>)</label>
+                  <select id="prod-ring-size" class="select">
+                    <option value="50">سایز ۵۰ (۱۵.۹ میلی‌متر)</option>
+                    <option value="52">سایز ۵۲ (۱۶.۵ میلی‌متر)</option>
+                    <option value="54" selected>سایز ۵۴ (۱۷.۲ میلی‌متر)</option>
+                    <option value="56">سایز ۵۶ (۱۷.۸ میلی‌متر)</option>
+                    <option value="58">سایز ۵۸ (۱۸.۵ میلی‌متر)</option>
+                    <option value="60">سایز ۶۰ (۱۹.۱ میلی‌متر)</option>
+                    <option value="standard">استاندارد (گردنبند / دستبند)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="prod-engraving">حکاکی لیزری اختصاصی (رایگان)</label>
+                  <input id="prod-engraving" class="input" type="text" maxlength="28" placeholder="مثلاً تاریخ یا نام (اختیاری)">
+                </div>
+              </div>
+            </div>
+
+            <!-- Transparent Live Gold Pricing Breakdown -->
+            <div class="glass-card" style="display:grid;gap:10px;border-color:rgba(242,222,155,0.38);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:700;color:var(--sg-gold-bright);">قیمت نهایی لحظه‌ای:</span>
+                <strong id="prod-total-price" class="price-toman sg-num" style="font-size:1.45rem;">...</strong>
+              </div>
+              <details>
+                <summary style="cursor:pointer;font-size:0.86rem;color:rgba(248,246,241,0.82);">مشاهده ریز محاسبه شفاف (نرخ گرم + اجرت + سود ۷٪ + مالیات)</summary>
+                <div style="display:grid;gap:6px;margin-top:10px;font-size:0.84rem;padding-top:10px;border-top:1px dashed rgba(207,166,84,0.24);">
+                  <div style="display:flex;justify-content:space-between;"><span>نرخ فعلی هر گرم طلا:</span><span id="bk-gold-rate" class="sg-num">...</span></div>
+                  <div style="display:flex;justify-content:space-between;"><span>ارزش طلای خام:</span><span id="bk-gold-base" class="sg-num">...</span></div>
+                  <div style="display:flex;justify-content:space-between;"><span>اجرت ساخت استادکار:</span><span id="bk-ojrat" class="sg-num">...</span></div>
+                  <div style="display:flex;justify-content:space-between;"><span>سود قانونی گالری:</span><span id="bk-profit" class="sg-num">...</span></div>
+                  <div style="display:flex;justify-content:space-between;"><span>ارزش سنگ و نگین:</span><span id="bk-stone" class="sg-num">...</span></div>
+                  <div style="display:flex;justify-content:space-between;"><span>مالیات بر ارزش افزوده (فقط روی اجرت و سود):</span><span id="bk-vat" class="sg-num">...</span></div>
+                </div>
+              </details>
+
+              <div style="display:flex;gap:12px;align-items:center;margin-top:6px;">
+                <button type="button" id="prod-add-to-bag" class="btn btn-gold" style="flex:1;">
+                  افزودن به کیف مخمل خرید
+                </button>
+                <span id="prod-bag-lottie" style="width:44px;height:44px;display:inline-block;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-ivory">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 style="color:var(--sg-emerald);">آثار مرتبط و پیشنهادی</h2>
+            <p class="muted">محاسبه شده با نرخ لحظه‌ای طلا</p>
+          </div>
+        </div>
+        <div id="prod-related-grid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- Ring Size Calibrator Modal -->
+    <div class="sg-modal-backdrop" id="size-calibrator-modal" aria-hidden="true">
+      <div class="sg-modal" role="dialog" aria-modal="true" aria-label="تعیین سایز انگشتر روی صفحه">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="color:var(--sg-gold-bright);">تعیین دقیق سایز انگشتر روی صفحه</strong>
+          <button class="icon-btn" id="close-size-calibrator" type="button" aria-label="بستن">✕</button>
+        </div>
+        <p style="font-size:0.86rem;opacity:0.82;">یک انگشتر فعلی خود را روی دایره طلایی زیر قرار دهید و لغزنده را تنظیم کنید تا دایره دقیقاً با لبه داخلی حلقه منطبق شود.</p>
+        <div style="height:130px;display:grid;place-items:center;margin:16px 0;background:rgba(7,20,13,0.8);border-radius:14px;">
+          <div id="calibrator-circle" style="width:65px;height:65px;border-radius:50%;border:2px solid var(--sg-gold-bright);background:rgba(207,166,84,0.12);"></div>
+        </div>
+        <input id="calibrator-mm-range" type="range" min="15.0" max="21.5" step="0.2" value="17.2" style="width:100%;accent-color:var(--sg-gold);">
+        <div id="calibrator-size-result" class="sg-num" style="text-align:center;margin-top:10px;font-weight:700;color:var(--sg-gold-bright);">قطر ۱۷.۲ میلی‌متر ≈ سایز ۵۴</div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

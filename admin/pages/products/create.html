@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>افزودن قطعه گرمی + پیش‌نمایش 3D | پنل ادمین شادی‌گلد</title>
+  <link rel="stylesheet" href="../../assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../assets/css/vazirmatn.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-root="../../" data-page="products-create" data-title="افزودن قطعه طلا و جواهر" data-subtitle="تعریف وزن خالص گرم، اجرت، سنگ و آلیاژ با پیش‌نمایش لحظه‌ای 3D و محاسبه نرخ ArzDigital">
+  <main class="page-content" data-app-shell>
+    <form class="grid grid-3" id="admin-product-create-form">
+      <div class="span-2 grid">
+        <section class="card reveal" style="--delay: 50ms">
+          <div class="section-head"><div><h2>مشخصات اثر</h2><p>عنوان فارسی، انگلیسی و کد SKU</p></div><span class="badge info">اطلاعات پایه</span></div>
+          <div class="form-grid">
+            <div class="field"><label for="product-name">نام فارسی قطعه *</label><input class="input" id="product-name" type="text" placeholder="مثلاً انگشتر برلیان سولیتر تبریز" required></div>
+            <div class="field"><label for="product-name-en">نام انگلیسی (Luxury Display)</label><input class="input" id="product-name-en" dir="ltr" type="text" placeholder="ShadiGold Royal Ring"></div>
+            <div class="field"><label for="product-sku">کد کالا (SKU) *</label><input class="input" id="product-sku" dir="ltr" type="text" placeholder="SG-RNG-205" required></div>
+            <div class="field"><label for="product-category">دسته‌بندی *</label><select class="select" id="product-category" required><option value="rings">انگشتر و سولیتر</option><option value="necklaces">گردنبند و آویز</option><option value="bracelets">دستبند و بنگل</option><option value="earrings">گوشواره</option><option value="gift-fantasy">کادویی و فانتزی</option><option value="coins-bars">سکه و شمش</option></select></div>
+            <div class="field field-full"><label for="short-description">معرفی کوتاه *</label><textarea class="textarea" id="short-description" style="min-height:4.5rem;" placeholder="خلاصه جذاب برای نمایش در کارت محصول" required></textarea></div>
+            <div class="field field-full"><label for="full-description">توضیحات تخصصی و گواهی *</label><textarea class="textarea" id="full-description" placeholder="جزئیات تراش، عیار، نگین و شرایط حکاکی" required></textarea></div>
+          </div>
+        </section>
+
+        <section class="card reveal" style="--delay: 130ms">
+          <div class="section-head"><div><h2>فرمول گرمی و قیمت‌گذاری زنده</h2><p>قیمت فروش نیازی به ورود دستی ندارد و خودکار با دلار/طلا تغییر می‌کند.</p></div><span class="badge warning">مبنای گرم</span></div>
+          <div class="form-grid">
+            <div class="field"><label for="gold-karat">عیار طلا *</label><select class="select" id="gold-karat"><option value="18" selected>۱۸ عیار (۷۵۰)</option><option value="24">۲۴ عیار (۹۹۹)</option><option value="21">۲۱ عیار (۸۷۵)</option></select></div>
+            <div class="field"><label for="net-weight">وزن خالص طلا (گرم) *</label><input class="input" id="net-weight" type="number" step="0.001" min="0.1" value="4.250" required></div>
+            <div class="field"><label for="stone-weight">وزن سنگ جهت کسر (گرم)</label><input class="input" id="stone-weight" type="number" step="0.001" min="0" value="0.000"></div>
+            <div class="field"><label for="ojrat-type">نوع اجرت ساخت</label><select class="select" id="ojrat-type"><option value="percent" selected>درصدی (٪)</option><option value="per_gram">تومانی به ازای هر گرم</option><option value="fixed">مبلغ مقطوع (تومان)</option></select></div>
+            <div class="field"><label for="ojrat-value">مقدار اجرت *</label><input class="input" id="ojrat-value" type="number" step="0.5" min="0" value="15" required></div>
+            <div class="field"><label for="profit-percent">سود فروشنده (٪)</label><input class="input" id="profit-percent" type="number" step="0.5" min="0" value="7"></div>
+            <div class="field"><label for="stone-price">ارزش سنگ/نگین (تومان)</label><input class="input" id="stone-price" type="number" step="100000" min="0" value="0"></div>
+            <div class="field"><label for="stock">موجودی اولیه *</label><input class="input" id="stock" type="number" min="0" value="3" required></div>
+            <div class="field"><label for="default-metal">آلیاژ پیش‌فرض 3D</label><select class="select" id="default-metal"><option value="yellow-gold">طلای زرد ۱۸ عیار</option><option value="champagne-gold">طلای شامپاینی</option><option value="rose-gold">رزگلد</option><option value="platinum">طلای سفید / پلاتین</option></select></div>
+            <div class="field"><label for="default-gem">نگین پیش‌فرض 3D</label><select class="select" id="default-gem"><option value="diamond">الماس برلیان</option><option value="emerald">زمرد</option><option value="sapphire">یاقوت کبود</option><option value="ruby">یاقوت سرخ</option></select></div>
+            <div class="field"><label for="showcase-slot">جایگاه در ویترین سه‌بعدی</label><select class="select" id="showcase-slot"><option value="">نمایش نده</option><option value="green-bust">ستون سبز — گردنبند/سینه</option><option value="green-cone">ستون سبز — پایه مخروطی انگشتر</option><option value="green-cuff">ستون سبز — رمپ دستبند/بنگل</option><option value="white-bust">ستون سفید — گردنبند/سینه</option><option value="white-cone">ستون سفید — پایه مخروطی انگشتر</option><option value="white-earring">ستون سفید — استند گوشواره</option></select></div>
+            <div class="field"><label for="showcase-scale">مقیاس در ویترین سه‌بعدی</label><input class="input" id="showcase-scale" type="number" step="0.05" min="0.4" max="2.5" value="1"></div>
+            <label class="switch field-full"><input type="checkbox" id="is-featured" checked><span class="switch-track"></span><span>نمایش در آثار ویژه صفحه اصلی</span></label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="grid">
+        <section class="card reveal" style="--delay: 90ms">
+          <div class="section-head"><div><h3>پیش‌نمایش 3D (.glb)</h3><p>آپلود مدل اختصاصی یا استفاده از مدل پیش‌فرض</p></div></div>
+          <div class="admin-3d-box mb-1" id="admin-3d-canvas"></div>
+          <div class="field">
+            <label for="glb-upload">بارگذاری فایل سه‌بعدی (.glb)</label>
+            <input class="input" id="glb-upload" type="file" accept=".glb">
+            <input type="hidden" id="uploaded-model-url" value="/models/shadigold-solitaire-ring.glb">
+          </div>
+        </section>
+
+        <section class="card reveal" style="--delay: 140ms">
+          <div class="section-head"><div><h3>پیش‌نمایش قیمت لحظه‌ای</h3><p>بر اساس نرخ همین لحظه ArzDigital</p></div></div>
+          <div id="admin-live-price-preview" class="mb-2"></div>
+          <button class="btn btn-primary" type="submit" style="width:100%;"><i class="fas fa-check"></i> ثبت در کاتالوگ زنده</button>
+        </section>
+      </aside>
+    </form>
+  </main>
+
+  <script src="../../assets/js/app.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const host = document.getElementById('admin-3d-canvas');
+    if (host) {
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(host.clientWidth || 320, host.clientHeight || 280);
+      host.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      const camera = new THREE.PerspectiveCamera(36, (host.clientWidth || 320) / (host.clientHeight || 280), 0.1, 40);
+      camera.position.set(1.6, 1.3, 5.1);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.3;
+
+      scene.add(new THREE.HemisphereLight('#E7F6EE', '#0E2C1C', 1.2));
+      const key = new THREE.DirectionalLight('#FFF3D6', 2.4);
+      key.position.set(4, 6, 5);
+      scene.add(key);
+
+      const metalMap = {
+        'yellow-gold': '#D8AD4E',
+        'champagne-gold': '#E0C792',
+        'rose-gold': '#D69984',
+        'platinum': '#DDE2E6',
+      };
+      const metalMeshes = [];
+
+      new GLTFLoader().load('/brand-assets/models/shadigold-solitaire-ring.glb', (gltf) => {
+        const root = gltf.scene;
+        const box = new THREE.Box3().setFromObject(root);
+        const c = box.getCenter(new THREE.Vector3());
+        const s = box.getSize(new THREE.Vector3());
+        const scale = 2.6 / (Math.max(s.x, s.y, s.z) || 1);
+        root.position.sub(c).multiplyScalar(scale);
+        root.scale.setScalar(scale);
+        root.traverse((obj) => {
+          if (obj.isMesh && obj.material && obj.material.metalness >= 0.3) {
+            obj.material = obj.material.clone();
+            metalMeshes.push(obj);
+          }
+        });
+        scene.add(root);
+      });
+
+      document.getElementById('default-metal')?.addEventListener('change', (e) => {
+        const hex = metalMap[e.target.value] || '#D8AD4E';
+        metalMeshes.forEach((m) => m.material.color.set(hex));
+      });
+
+      const tick = () => {
+        controls.update();
+        renderer.render(scene, camera);
+        requestAnimationFrame(tick);
+      };
+      tick();
+    }
+  </script>
+</body>
+</html>

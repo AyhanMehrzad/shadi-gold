@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قیمت لحظه‌ای و ماشین‌حساب طلا | پنل ادمین شادی‌گلد</title>
+  <link rel="stylesheet" href="../../assets/css/vazirmatn.css">
+  <link rel="stylesheet" href="../../assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-root="../../" data-page="prices" data-title="قیمت لحظه‌ای بازار و ماشین‌حساب طلا" data-subtitle="نمایش نرخ‌های زنده ArzDigital و ماشین‌حساب داخلی (قابل سفارشی‌سازی فرمول)">
+  <main class="page-content" data-app-shell>
+    <section class="grid grid-4 mb-2" id="admin-prices-kpis" aria-label="نرخ‌های کلیدی">
+      <article class="card lift"><div class="stat"><div><span class="stat-label">طلای ۱۸ عیار (گرم)</span><div class="stat-value" id="ap-18k">...</div><span class="trend" id="ap-source">...</span></div><span class="stat-icon"><i class="fas fa-coins"></i></span></div></article>
+      <article class="card lift"><div class="stat"><div><span class="stat-label">طلای ۲۴ عیار (گرم)</span><div class="stat-value" id="ap-24k">...</div><span class="trend">خلوص ۹۹۹</span></div><span class="stat-icon"><i class="fas fa-gem"></i></span></div></article>
+      <article class="card lift"><div class="stat"><div><span class="stat-label">مثقال آب‌شده</span><div class="stat-value" id="ap-mithqal">...</div><span class="trend">۴.۳۳۱۸ گرم</span></div><span class="stat-icon"><i class="fas fa-balance-scale"></i></span></div></article>
+      <article class="card lift"><div class="stat"><div><span class="stat-label">سکه امامی</span><div class="stat-value" id="ap-emami">...</div><span class="trend">بانک مرکزی</span></div><span class="stat-icon"><i class="fas fa-crown"></i></span></div></article>
+    </section>
+
+    <section class="grid grid-2 mb-2">
+      <!-- Internal Gold Calculator (base shell ready to customize) -->
+      <article class="card">
+        <div class="section-head">
+          <div>
+            <h2>ماشین‌حساب داخلی قیمت طلا</h2>
+            <p>محاسبه سریع قیمت بر اساس نرخ لحظه‌ای و درصد اجرت / سود / مالیات</p>
+          </div>
+        </div>
+        <form id="admin-gold-calc-form" class="form-grid">
+          <div class="field"><label for="calc-grams">وزن خالص (گرم)</label><input id="calc-grams" class="input" type="number" step="0.01" min="0.05" value="4.28" required></div>
+          <div class="field"><label for="calc-karat">عیار</label><select id="calc-karat" class="select"><option value="18" selected>۱۸ عیار (۷۵۰)</option><option value="24">۲۴ عیار (۹۹۹)</option><option value="21">۲۱ عیار</option><option value="22">۲۲ عیار</option></select></div>
+          <div class="field"><label for="calc-ojrat-type">نوع اجرت</label><select id="calc-ojrat-type" class="select"><option value="percent" selected>درصدی (%)</option><option value="per_gram">تومان به ازای هر گرم</option><option value="fixed">مبلغ ثابت</option></select></div>
+          <div class="field"><label for="calc-ojrat-val">مقدار اجرت</label><input id="calc-ojrat-val" class="input" type="number" step="0.1" min="0" value="14"></div>
+          <div class="field"><label for="calc-profit">سود گالری (%)</label><input id="calc-profit" class="input" type="number" step="0.5" min="0" value="7"></div>
+          <div class="field"><label for="calc-vat">مالیات بر اجرت و سود (%)</label><input id="calc-vat" class="input" type="number" step="0.5" min="0" value="10"></div>
+          <div class="field field-full"><label for="calc-stone">هزینه سنگ / نگین (تومان)</label><input id="calc-stone" class="input" type="number" step="10000" min="0" value="0"></div>
+          <div class="field field-full"><button class="btn btn-primary" type="submit" style="width:100%;"><i class="fas fa-calculator"></i> محاسبه قیمت نهایی</button></div>
+        </form>
+        <div id="admin-calc-result" style="margin-top:1rem;padding:1rem;border-radius:12px;border:1px solid var(--line);display:grid;gap:.45rem;font-size:.9rem;">
+          <div style="display:flex;justify-content:space-between;"><span>ارزش اصل طلا:</span><strong id="cr-gold">—</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>اجرت ساخت:</span><strong id="cr-ojrat">—</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>سود گالری:</span><strong id="cr-profit">—</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>مالیات (صرفاً اجرت + سود):</span><strong id="cr-vat">—</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>سنگ / نگین:</span><strong id="cr-stone">—</strong></div>
+          <hr style="border:0;border-top:1px dashed var(--line);margin:.3rem 0;">
+          <div style="display:flex;justify-content:space-between;font-size:1.1rem;color:var(--gold,#CFA654);"><strong>جمع نهایی:</strong><strong id="cr-total">—</strong></div>
+        </div>
+      </article>
+
+      <!-- Full Market Rate Table -->
+      <article class="card">
+        <div class="section-head">
+          <div>
+            <h2>تابلوی کامل نرخ لحظه‌ای</h2>
+            <p id="ap-updated-at">در حال دریافت نرخ‌ها...</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="ap-force-refresh"><i class="fas fa-sync-alt"></i> بروزرسانی</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>نماد / دارایی</th><th>قیمت (تومان)</th><th>تغییر ۲۴ ساعته</th></tr></thead>
+            <tbody id="admin-prices-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

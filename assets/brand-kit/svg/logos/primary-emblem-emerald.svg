@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" fill="none">
+  
+  <g fill="none" stroke="#18472E" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 181.84,14.00 L 238.16,14.00 Q 245.20,14.00 250.48,19.28 L 268.08,39.52 Q 273.36,45.68 268.08,52.72 L 218.80,101.12 Q 210.00,108.16 201.20,101.12 L 151.92,52.72 Q 146.64,45.68 151.92,39.52 L 169.52,19.28 Q 174.80,14.00 181.84,14.00 Z" stroke-width="8.36"/>
+    <path d="M 183.60,26.32 L 236.40,26.32 L 257.52,47.44 L 210.00,94.96 L 162.48,47.44 Z" stroke-width="3.34"/>
+    <line x1="162.48" y1="47.44" x2="257.52" y2="47.44" stroke-width="2.99"/>
+    <polyline points="183.60,26.32 193.28,47.44 210.00,26.32 226.72,47.44 236.40,26.32" stroke-width="2.82"/>
+    <polyline points="162.48,47.44 187.12,36.88 210.00,47.44 232.88,36.88 257.52,47.44" stroke-width="2.11"/>
+    <line x1="193.28" y1="47.44" x2="210.00" y2="94.96" stroke-width="2.82"/>
+    <line x1="226.72" y1="47.44" x2="210.00" y2="94.96" stroke-width="2.82"/>
+    <line x1="210.00" y1="47.44" x2="210.00" y2="94.96" stroke-width="2.46"/>
+    <line x1="176.56" y1="47.44" x2="210.00" y2="94.96" stroke-width="1.94"/>
+    <line x1="243.44" y1="47.44" x2="210.00" y2="94.96" stroke-width="1.94"/>
+  </g>
+  <g stroke="#18472E" fill="none" stroke-linecap="round">
+    <path d="M 103 196 A 110 110 0 0 1 317 196" stroke-width="8.5"/>
+    <path d="M 118 196 A 95 95 0 0 1 302 196" stroke-width="4.2"/>
+    <path d="M 317 254 A 110 110 0 0 1 103 254" stroke-width="8.5"/>
+    <path d="M 302 254 A 95 95 0 0 1 118 254" stroke-width="4.2"/>
+    <rect x="44" y="196" width="332" height="58" rx="22" stroke-width="8.5"/>
+  </g>
+  <text x="210" y="238" text-anchor="middle" fill="#18472E" font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-size="37" font-weight="600" letter-spacing="4.2">SHADIGOLD</text>
+</svg>

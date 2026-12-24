@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حسابداری داخلی، زیبال و کارت‌به‌کارت | پنل ادمین شادی‌گلد</title>
+  <link rel="stylesheet" href="../../assets/css/vazirmatn.css">
+  <link rel="stylesheet" href="../../assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+
+<body data-root="../../" data-page="finance-transactions" data-title="سیستم حسابداری دوطرفه و مدیریت مالی"
+  data-subtitle="تراز نقدی و گرمی (۱۸ عیار)، صف تأیید کارت به کارت، دفتر روزنامه و فاکتورهای رسمی">
+  <main class="page-content" data-app-shell>
+    <!-- Gold & Cash Reconciliation KPIs -->
+    <section class="grid grid-4 mb-2" aria-label="تراز مالی و گرمی">
+      <article class="card lift reveal" style="--delay:0ms">
+        <div class="stat">
+          <div><span class="stat-label">سود خالص (تومان)</span>
+            <div class="stat-value" id="fin-net-profit-irt">...</div><span class="trend">اجرت + سود + تعمیرات −
+              هزینه‌ها</span>
+          </div><span class="stat-icon"><i class="fas fa-chart-line"></i></span>
+        </div>
+      </article>
+      <article class="card lift reveal" style="--delay:60ms">
+        <div class="stat">
+          <div><span class="stat-label">سود خالص معادل طلا</span>
+            <div class="stat-value" id="fin-net-profit-grams">...</div><span class="trend">ضد تورم (معادل گرم ۱۸
+              عیار)</span>
+          </div><span class="stat-icon"><i class="fas fa-balance-scale"></i></span>
+        </div>
+      </article>
+      <article class="card lift reveal" style="--delay:120ms">
+        <div class="stat">
+          <div><span class="stat-label">موجودی طلای انبار</span>
+            <div class="stat-value" id="fin-inv-grams">...</div><span class="trend" id="fin-inv-value">...</span>
+          </div><span class="stat-icon"><i class="fas fa-gem"></i></span>
+        </div>
+      </article>
+      <article class="card lift reveal" style="--delay:180ms">
+        <div class="stat">
+          <div><span class="stat-label">مالیات پرداختنی (VAT)</span>
+            <div class="stat-value" id="fin-vat-payable">...</div><span class="trend">صرفاً روی اجرت و سود</span>
+          </div><span class="stat-icon"><i class="fas fa-landmark"></i></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Card-to-Card Verification Queue -->
+    <section class="card reveal mb-2" style="--delay:200ms">
+      <div class="section-head">
+        <div>
+          <h2>صف تأیید رسیدهای کارت به کارت</h2>
+          <p>با یک کلیک واریز را تأیید کنید تا فاکتور رسمی + مهر دیجیتال صادر و سند حسابداری ثبت شود.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table responsive">
+          <thead>
+            <tr>
+              <th>سفارش</th>
+              <th>مشتری</th>
+              <th>کد پیگیری / ۴ رقم کارت</th>
+              <th>مبلغ</th>
+              <th>رسید</th>
+              <th>وضعیت</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="admin-c2c-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chart of Accounts & Double-Entry Ledger -->
+    <section class="grid grid-2 mb-2">
+      <article class="card reveal" style="--delay:240ms">
+        <div class="section-head">
+          <div>
+            <h2>کدینگ حساب‌ها (Chart of Accounts)</h2>
+            <p>تراز لحظه‌ای حساب‌های نقدی، زیبال، انبار طلا و درآمدها</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>کد</th>
+                <th>نام حساب</th>
+                <th>نوع</th>
+                <th>مانده (تومان / گرم)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-coa-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--delay:280ms">
+        <div class="section-head">
+          <div>
+            <h2>دفتر روزنامه (Journal Ledger)</h2>
+            <p>اسناد خودکار فروش، تعمیرات و هزینه‌های دستی</p>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-primary btn-sm" type="button" data-modal-open="manual-journal-modal"><i
+                class="fas fa-plus"></i> ثبت سند دستی</button>
+            <a class="btn btn-secondary btn-sm" href="/api/admin/finance/export.csv"><i class="fas fa-file-csv"></i>
+              خروجی CSV</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>شماره سند</th>
+                <th>شرح</th>
+                <th>نرخ ۱۸ عیار</th>
+                <th>مبلغ گردش</th>
+              </tr>
+            </thead>
+            <tbody id="admin-ledger-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Transactions & Official Invoices -->
+    <section class="card reveal" style="--delay:320ms">
+      <div class="section-head">
+        <div>
+          <h2>تراکنش‌ها و فاکتورهای رسمی</h2>
+          <p>مشاهده و چاپ فاکتور A4 دارای QR و مهر دیجیتال</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table responsive" id="transactions-table">
+          <thead>
+            <tr>
+              <th>سفارش / پیگیری</th>
+              <th>مشتری</th>
+              <th>درگاه</th>
+              <th>مالیات</th>
+              <th>مبلغ کل</th>
+              <th>وضعیت</th>
+              <th>فاکتور رسمی</th>
+            </tr>
+          </thead>
+          <tbody id="admin-finance-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Manual Journal Entry Modal -->
+  <div class="modal-backdrop" id="manual-journal-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>ثبت سند هزینه یا واریز دستی</h2><button class="action-btn" type="button" data-modal-close><i
+            class="fas fa-times"></i></button>
+      </div>
+      <form id="manual-journal-form" class="form-grid">
+        <div class="field field-full"><label for="mj-desc">شرح سند *</label><input class="input" id="mj-desc" required
+            placeholder="مثلاً هزینه بیمه مرسولات یا خرید جعبه مخمل"></div>
+        <div class="field"><label for="mj-dir">نوع گردش</label><select class="select" id="mj-dir">
+            <option value="expense">هزینه / پرداخت</option>
+            <option value="income">درآمد / واریز</option>
+          </select></div>
+        <div class="field"><label for="mj-amount">مبلغ (تومان) *</label><input class="input" id="mj-amount"
+            type="number" min="1000" step="10000" required></div>
+        <div class="field field-full"><button class="btn btn-primary" type="submit" style="width:100%;">ثبت در دفتر
+            روزنامه</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Receipt Image Preview Modal -->
+  <div class="modal-backdrop" id="receipt-preview-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>تصویر رسید کارت به کارت</h2><button class="action-btn" type="button" data-modal-close><i
+            class="fas fa-times"></i></button>
+      </div>
+      <img id="receipt-preview-img" alt="رسید واریز"
+        style="width:100%;border-radius:12px;border:1px solid var(--line);">
+    </div>
+  </div>
+
+  <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تنظیمات فرمول طلا و ارسال | پنل ادمین شادی‌گلد</title>
+  <link rel="stylesheet" href="../../assets/css/vazirmatn.css">
+  <link rel="stylesheet" href="../../assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-root="../../" data-page="settings-config" data-title="پیکربندی نرخ طلا، قفل قیمت و ارسال تبریز" data-subtitle="تنظیم ضرایب محاسبه خودکار قیمت و تعرفه پیک VIP">
+  <main class="page-content" data-app-shell>
+    <section class="card reveal" style="--delay:120ms">
+      <div class="section-head"><div><h2>تنظیمات موتور قیمت‌گذاری و ارسال</h2><p>این مقادیر بلافاصله در محاسبه قیمت کل فروشگاه و تسویه‌حساب اعمال می‌شوند.</p></div></div>
+      <form id="admin-gold-settings-form" class="form-grid">
+        <div class="field"><label for="set-spread">حاشیه تعدیل نرخ طلا (٪ — برای نوسانات شدید)</label><input class="input" id="set-spread" type="number" step="0.1" value="0"></div>
+        <div class="field"><label for="set-profit">سود قانونی پیش‌فرض (٪)</label><input class="input" id="set-profit" type="number" step="0.5" value="7"></div>
+        <div class="field"><label for="set-vat">مالیات بر ارزش افزوده پیش‌فرض (٪)</label><input class="input" id="set-vat" type="number" step="0.5" value="10"></div>
+        <div class="field"><label for="set-lock">زمان قفل قیمت در تسویه‌حساب (دقیقه)</label><input class="input" id="set-lock" type="number" min="5" max="60" value="15"></div>
+        <div class="field"><label for="set-tabriz-fee">تعرفه پیک VIP داخل تبریز (تومان)</label><input class="input" id="set-tabriz-fee" type="number" step="10000" value="250000"></div>
+        <div class="field"><label for="set-post-fee">تعرفه پست پیشتاز بیمه‌شده کشوری (تومان)</label><input class="input" id="set-post-fee" type="number" step="10000" value="380000"></div>
+        <div class="field field-full"><label for="set-free-thresh">حداقل خرید برای ارسال رایگان (تومان)</label><input class="input" id="set-free-thresh" type="number" step="1000000" value="50000000"></div>
+        <div class="field field-full">
+          <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <input type="checkbox" id="set-c2c-tax" style="width:18px;height:18px;accent-color:var(--gold,#CFA654);">
+            <span>اعمال مالیات بر ارزش افزوده در پرداخت کارت‌به‌کارت (در صورت غیرفعال بودن، مالیات فقط برای درگاه رسمی زیبال محاسبه می‌شود)</span>
+          </label>
+        </div>
+        <div class="field field-full"><button class="btn btn-primary" type="submit">ذخیره تنظیمات زنده</button></div>
+      </form>
+    </section>
+  </main>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

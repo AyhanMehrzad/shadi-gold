@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>آتلیه سه‌بعدی طراحی سفارشی | شادی گلد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="atelier">
+    <section class="section-dark" style="padding-top:40px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="sg-display sg-gold-text" style="font-size:0.85rem;letter-spacing:0.2em;">BESPOKE 3D STUDIO</span>
+            <h1>آتلیه سه‌بعدی ساخت و طراحی اختصاصی</h1>
+            <p class="muted-dark">ایده، آلیاژ، نگین و وزن دلخواه خود را به صورت سه‌بعدی تنظیم و مستقیماً برای کارگاه شادی‌گلد تبریز ارسال کنید.</p>
+          </div>
+          <div class="glass-card" style="padding:14px 20px;">
+            <small style="opacity:0.75;">برآورد زنده هزینه ساخت:</small>
+            <div id="atelier-est-price" class="price-toman sg-num" style="font-size:1.35rem;">...</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:28px;align-items:start;">
+          <div class="hero-3d-stage" style="height:480px;">
+            <div id="atelier-3d-canvas" class="three-canvas-host"></div>
+            <div class="stage-overlay-controls">
+              <span class="stage-pill">پیش‌نمایش زنده PBR</span>
+              <button type="button" id="atelier-explode" class="stage-pill" style="color:var(--sg-gold-bright);">نمای انفجاری نگین</button>
+            </div>
+          </div>
+
+          <form id="atelier-form" class="glass-card" style="display:grid;gap:16px;">
+            <div class="field">
+              <label for="atelier-silhouette">۱. فرم پایه جواهر</label>
+              <select id="atelier-silhouette" class="select">
+                <option value="solitaire-ring">انگشتر سولیتر تک‌نگین</option>
+                <option value="diamond-pendant">آویز جواهر تراش تولکوفسکی</option>
+                <option value="halo-ring">حلقه هالو اختصاصی</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>۲. انتخاب آلیاژ طلای ۱۸ عیار</label>
+              <div id="atelier-metals" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+
+            <div class="field">
+              <label>۳. انتخاب سنگ کانونی</label>
+              <div id="atelier-gems" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+
+            <div class="field">
+              <label for="atelier-weight">۴. وزن هدف طلای خالص: <strong id="atelier-weight-label" class="sg-num" style="color:var(--sg-gold-bright);">۴.۵۰ گرم</strong></label>
+              <input id="atelier-weight" type="range" min="1.5" max="15" step="0.25" value="4.5" style="accent-color:var(--sg-gold);">
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="atelier-size">سایز انگشتر</label>
+                <input id="atelier-size" class="input" type="text" value="54">
+              </div>
+              <div class="field">
+                <label for="atelier-engraving">متن حکاکی لیزری</label>
+                <input id="atelier-engraving" class="input" type="text" placeholder="نام یا تاریخ خاص">
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="atelier-name">نام و نام خانوادگی *</label>
+                <input id="atelier-name" class="input" type="text" required placeholder="مثلاً نگار تبریزی">
+              </div>
+              <div class="field">
+                <label for="atelier-phone">شماره تماس *</label>
+                <input id="atelier-phone" class="input" type="tel" required placeholder="0914...">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="atelier-notes">توضیحات تکمیلی برای طراح</label>
+              <textarea id="atelier-notes" class="textarea" placeholder="توضیحات درباره طرح، تعداد نگین کناری یا زمان مورد نظر تحویل..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold">ثبت سفارش طراحی در کارگاه شادی‌گلد</button>
+
+            <div id="atelier-success-box" hidden class="glass-card" style="border-color:#34d399;text-align:center;display:grid;justify-items:center;gap:8px;">
+              <div id="atelier-lottie-ok" style="width:68px;height:68px;"></div>
+              <strong>درخواست شما با کد <span id="atelier-req-code" class="sg-mono" style="color:var(--sg-gold-bright);"></span> ثبت شد!</strong>
+              <small>کارشناسان کارگاه مجتمع کوه نور برای نهایی‌سازی طرح سه‌بعدی با شما تماس می‌گیرند.</small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

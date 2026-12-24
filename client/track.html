@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>رهگیری زنده پیک تبریز و پست | شادی گلد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="track">
+    <section class="section-dark" style="padding-top:40px;">
+      <div class="container">
+        <div class="section-head">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span id="track-courier-lottie" style="width:54px;height:54px;"></span>
+            <div>
+              <h1 style="margin:0;">رهگیری زنده مرسوله و زمان تحویل</h1>
+              <p class="muted-dark">پایش لحظه‌ای مسیر ارسال از مجتمع کوه نور تبریز تا مقصد شما با اتصال زنده (SSE)</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="track-search-form" class="glass-card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px;">
+          <input id="track-code-input" class="input sg-mono" style="flex:1;min-width:220px;" type="text" placeholder="کد سفارش (مثلاً SG-1405-4821) یا بارکد پستی" required>
+          <button type="submit" class="btn btn-gold">استعلام زنده</button>
+          <button type="button" class="btn btn-outline-gold" data-sample-track="SG-1405-4821">نمونه پیک VIP تبریز</button>
+          <button type="button" class="btn btn-outline-gold" data-sample-track="SG-1405-4819">نمونه پست کشوری</button>
+        </form>
+
+        <div id="track-result" hidden style="display:grid;gap:24px;">
+          <div class="grid-4">
+            <div class="glass-card" style="padding:16px;">
+              <small style="opacity:0.7;">شماره سفارش</small>
+              <div id="track-order-code" class="sg-mono" style="font-weight:700;color:var(--sg-gold-bright);">...</div>
+            </div>
+            <div class="glass-card" style="padding:16px;">
+              <small style="opacity:0.7;">تخمین زمان تحویل</small>
+              <div id="track-eta" style="font-weight:700;color:#6ee7b7;">...</div>
+            </div>
+            <div class="glass-card" style="padding:16px;">
+              <small style="opacity:0.7;">سفیر / سرویس حامل</small>
+              <div id="track-courier" style="font-weight:600;">...</div>
+            </div>
+            <div class="glass-card" style="padding:16px;">
+              <small style="opacity:0.7;">کد بارکد / رهگیری</small>
+              <div id="track-barcode" class="sg-mono" style="font-size:0.9rem;">...</div>
+            </div>
+          </div>
+
+          <div id="track-otp-card" hidden class="glass-card" style="border-color:var(--sg-gold);background:linear-gradient(135deg,rgba(24,71,46,0.9),rgba(14,44,28,0.96));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+            <div>
+              <strong style="color:var(--sg-gold-bright);font-size:1.08rem;">کد تحویل امن دوطرفه (Delivery Handshake OTP)</strong>
+              <p style="margin:4px 0 0;font-size:0.86rem;opacity:0.84;">پیک VIP شادی‌گلد تنها پس از دریافت این کد ۴ رقمی از شما مجاز به تحویل بسته طلا است.</p>
+            </div>
+            <div id="track-otp-val" class="sg-mono" style="font-size:2rem;font-weight:700;letter-spacing:0.25em;color:var(--sg-gold-bright);padding:8px 20px;border-radius:12px;background:rgba(7,20,13,0.85);border:1px solid var(--sg-gold);">----</div>
+          </div>
+
+          <div class="grid-2" style="gap:24px;align-items:start;">
+            <div class="glass-card" style="display:grid;gap:12px;">
+              <h2 style="margin:0;color:var(--sg-gold-bright);">نقشه مسیر زنده تبریز</h2>
+              <div id="track-map-svg"></div>
+              <div style="font-size:0.86rem;opacity:0.84;">مقصد: <strong id="track-dest-text"></strong></div>
+              <div style="font-size:0.84rem;opacity:0.74;">اقلام: <span id="track-items-list"></span></div>
+            </div>
+
+            <div style="display:grid;gap:14px;">
+              <h2 style="margin:0;color:var(--sg-gold-bright);">مراحل شش‌گانه ارسال امن</h2>
+              <div id="track-stages" class="grid-2" style="gap:10px;"></div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:12px;">
+            <h2 style="margin:0;color:var(--sg-gold-bright);">گزارش لحظه‌ای ایستگاه‌ها</h2>
+            <div id="track-events-list" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

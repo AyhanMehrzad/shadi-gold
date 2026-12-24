@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>کلکسیون‌ها و فروشگاه | شادی گلد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="collections">
+    <section class="section-dark" style="padding-top:40px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="sg-display sg-gold-text" style="font-size:0.85rem;letter-spacing:0.22em;">LIVE WEIGHT CATALOG</span>
+            <h1>کلکسیون طلا و جواهرات شادی‌گلد</h1>
+            <p id="collections-count" class="muted-dark">در حال بارگذاری آثار...</p>
+          </div>
+          <div class="glass-card" style="padding:12px 18px;border-radius:14px;">
+            <span style="font-size:0.82rem;opacity:0.75;">مبنای محاسبه گرم ۱۸ عیار:</span>
+            <strong id="collections-live-rate" class="price-toman sg-num" style="margin-right:8px;">...</strong>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+          <button type="button" class="btn btn-gold" data-cat-pill="all">همه محصولات</button>
+          <button type="button" class="btn btn-outline-gold" data-cat-pill="rings">انگشتر و سولیتر</button>
+          <button type="button" class="btn btn-outline-gold" data-cat-pill="necklaces">گردنبند</button>
+          <button type="button" class="btn btn-outline-gold" data-cat-pill="bracelets">دستبند و بنگل</button>
+          <button type="button" class="btn btn-outline-gold" data-cat-pill="earrings">گوشواره</button>
+          <button type="button" class="btn btn-outline-gold" data-cat-pill="gift-fantasy">کادویی و فانتزی</button>
+          <button type="button" class="btn btn-outline-gold" data-cat-pill="coins-bars">سکه و شمش</button>
+        </div>
+
+        <div class="glass-card" style="margin-bottom:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end;">
+          <div class="field">
+            <label for="filter-search">جستجو</label>
+            <input id="filter-search" class="input" type="search" placeholder="نام، کد SKU یا نگین...">
+          </div>
+          <div class="field">
+            <label for="filter-metal">آلیاژ و رنگ طلا</label>
+            <select id="filter-metal" class="select">
+              <option value="all">همه رنگ‌ها</option>
+              <option value="yellow-gold">طلای زرد ۱۸ عیار</option>
+              <option value="champagne-gold">طلای شامپاینی</option>
+              <option value="rose-gold">رزگلد</option>
+              <option value="platinum">طلای سفید / پلاتین</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-gem">سنگ و نگین</label>
+            <select id="filter-gem" class="select">
+              <option value="all">همه سنگ‌ها</option>
+              <option value="diamond">الماس برلیان</option>
+              <option value="emerald">زمرد طبیعی</option>
+              <option value="sapphire">یاقوت کبود</option>
+              <option value="ruby">یاقوت سرخ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-sort">مرتب‌سازی</label>
+            <select id="filter-sort" class="select">
+              <option value="bestseller">محبوب‌ترین</option>
+              <option value="price_asc">کمترین قیمت لحظه‌ای</option>
+              <option value="price_desc">بیشترین قیمت لحظه‌ای</option>
+              <option value="weight_asc">سبک‌ترین وزن (گرم)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-budget"><span id="filter-budget-label">همه رنج‌های قیمتی</span></label>
+            <input id="filter-budget" type="range" min="15000000" max="150000000" step="5000000" value="150000000" style="accent-color:var(--sg-gold);">
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;">
+            <input id="filter-instock" type="checkbox" style="width:18px;height:18px;accent-color:var(--sg-gold);">
+            <span>فقط کالاهای آماده ارسال</span>
+          </label>
+        </div>
+
+        <div id="collections-grid" class="grid-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

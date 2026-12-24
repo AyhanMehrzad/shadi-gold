@@ -1,0 +1,27 @@
+{
+  "name": "shadi-gold",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SHADIGOLD (شادی گلد) — 3D Luxury Jewelry Storefront, Live ArzDigital Gram Pricing Engine, Tabriz Courier Tracking & Customized Admin Panel",
+  "scripts": {
+    "dev:server": "node server/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "seed": "node server/db/seed.js"
+  },
+  "dependencies": {
+    "@barba/core": "^2.10.3",
+    "compression": "^1.8.0",
+    "express": "^5.1.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.1",
+    "lottie-web": "^5.13.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

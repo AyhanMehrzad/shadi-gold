@@ -1,32 +1,50 @@
-# Shadi Gold
+# SHADIGOLD (شادی گلد)
 
-Website for the Shadi Gold jewelry and gold shop.
+3D Luxury Jewelry Storefront, Live ArzDigital Gram Pricing Engine, Tabriz VIP Courier Tracking & Customized Emerald-Gold Admin Panel.
 
-## Status
+## Quick Run (From Any Terminal)
 
-Project foundation ready: Antigravity skills, icon libraries, and ArzDigital API integration template are set up.
+`SHADIGOLD_DIR` is exported in your shell (`~/.zshrc` / `~/.bashrc`) and the `shadigold` command is linked in `~/.local/bin/shadigold`:
 
-## What's Included
+```bash
+shadigold           # Start storefront + API + admin on http://localhost:3000
+shadigold bg        # Start server in background
+shadigold status    # Check running status & URLs
+shadigold stop      # Stop background server
+shadigold restart   # Rebuild if needed & restart
+shadigold build     # Compile Vite production bundle (dist/)
+shadigold dev       # Run backend + Vite dev server
+shadigold dir       # Print project directory ($SHADIGOLD_DIR)
+```
 
-- **`.agents/skills/`** — Antigravity workspace skills:
-  - `apple-design` — fluid motion, gestures, springs, materials, typography, and accessibility
-  - `ui-design` — UI precision, design systems, and accessibility patterns/references
-  - `arzdigital-api` — backend integration guide & verified gold/coin/silver/FX slugs (`references/slugs.md`)
-- **Icon Libraries (free & open-source):**
-  - `icons/lucide/` — Lucide Icons v1.94.0 (2,199 SVGs, ISC license)
-  - `Fonts/`, `SVGs/`, `SVGs Flat/`, `PNGs/` — Phosphor Icons (1,512 icons × 6 weights, MIT license)
-- **`.env.example`** — environment variable template for the ArzDigital API
+- **Storefront:** `http://localhost:3000`
+- **Admin Panel:** `http://localhost:3000/admin` (Demo Admin OTP phone: `09149145942`, Demo Customer: `09141112233`)
 
-## Setup on a New Machine
+## Folder Structure
 
-1. Clone or pull the repo:
-   ```bash
-   git clone https://github.com/AyhanMehrzad/shadi-gold.git
-   cd shadi-gold
-   ```
-2. Create your local `.env` from the template (never commit `.env`):
-   ```bash
-   cp .env.example .env
-   ```
-   Then set `ARZDIGITAL_API_KEY` to your real key (and ensure your server/outbound IP is on the key's allowlist in `https://console.arzdigital.com/keys/`).
-3. Open the folder in Antigravity — the skills in `.agents/skills/` are discovered automatically.
+```text
+shadi-gold/
+├── admin/                  # Customized RTL Emerald-Gold Admin Panel (/admin)
+├── assets/
+│   ├── brand-kit/          # Official SHADIGOLD brand tokens, logos, icons, 3D models & TSX
+│   └── icon-libraries/     # Lucide & Phosphor open-source icon sets
+├── client/                 # Vite multi-page storefront (Three.js, Barba.js, GSAP, Lenis, Lottie)
+├── data/                   # Local SQLite database (shadigold.sqlite) & logs (gitignored)
+├── dist/                   # Compiled production frontend bundle (gitignored)
+├── docs/
+│   └── reference-website/  # Visual reference mockups
+├── public/                 # Static runtime assets (models/, svg/, lottie/, fonts/)
+├── scripts/
+│   └── shadigold.sh        # Global CLI launcher (~/.local/bin/shadigold)
+├── server/                 # Node.js Express 5 + SQLite API (ArzDigital, Auth, Shipping, Admin)
+└── .agents/                # Antigravity workspace skills
+```
+
+## Environment Setup
+
+Copy `.env.example` to `.env` (never commit `.env`) and fill in your real keys:
+
+- `ARZDIGITAL_API_KEY` — live gold, coin, silver & FX prices (remember to allowlist your IP in ArzDigital Console)
+- `SMS_PROVIDER` / `KAVENEGAR_API_KEY` — production OTP SMS (defaults to `mock` in local dev)
+- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` — Google OAuth 2.0 Sign-In
+- `POSTAL_LOOKUP_API_URL` / `TABRIZ_POST_API_URL` — optional external Iranian post/postal-code APIs

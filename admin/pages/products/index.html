@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کاتالوگ گرمی طلا و جواهر | پنل ادمین شادی‌گلد</title>
+  <link rel="stylesheet" href="../../assets/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../../assets/css/vazirmatn.css">
+  <link rel="stylesheet" href="../../assets/css/app.css">
+</head>
+<body data-root="../../" data-page="products-list" data-title="مدیریت کاتالوگ گرمی طلا و جواهر" data-subtitle="قیمت هر اثر به صورت زنده از وزن خالص، عیار، اجرت و نرخ ArzDigital محاسبه می‌شود">
+  <main class="page-content" data-app-shell>
+    <section class="grid grid-4 mb-2" aria-label="آمار محصولات">
+      <article class="card lift reveal" style="--delay: 40ms"><div class="stat"><div><span class="stat-label">کل قطعات ثبت‌شده</span><div class="stat-value" id="prod-kpi-total">...</div><span class="trend">کاتالوگ زنده</span></div><span class="stat-icon"><i class="fas fa-gem"></i></span></div></article>
+      <article class="card lift reveal" style="--delay: 100ms"><div class="stat"><div><span class="stat-label">نرخ لحظه‌ای ۱۸ عیار</span><div class="stat-value" id="prod-kpi-18k">...</div><span class="trend">همگام با ArzDigital</span></div><span class="stat-icon"><i class="fas fa-coins"></i></span></div></article>
+      <article class="card lift reveal" style="--delay: 160ms"><div class="stat"><div><span class="stat-label">وزن کل موجودی انبار</span><div class="stat-value" id="prod-kpi-grams">...</div><span class="trend">مجموع گرم طلا</span></div><span class="stat-icon"><i class="fas fa-balance-scale"></i></span></div></article>
+      <article class="card lift reveal" style="--delay: 220ms"><div class="stat"><div><span class="stat-label">نیازمند شارژ</span><div class="stat-value" id="prod-kpi-low">...</div><span class="trend down">زیر آستانه موجودی</span></div><span class="stat-icon"><i class="fas fa-box-open"></i></span></div></article>
+    </section>
+
+    <section class="card reveal" style="--delay: 280ms">
+      <div class="section-head">
+        <div><h2>موجودی گرمی و قیمت‌گذاری زنده</h2><p>تغییرات وزن یا موجودی بلافاصله در فروشگاه سه‌بعدی اعمال می‌شود.</p></div>
+        <div class="toolbar"><a class="btn btn-primary" href="create.html"><i class="fas fa-plus"></i> افزودن قطعه جدید</a></div>
+      </div>
+      <div class="toolbar mb-1">
+        <div class="field"><label for="product-search">جست‌وجوی محصول</label><input class="input" id="product-search" type="search" placeholder="نام، کد SKU، آلیاژ..." data-table-search="#products-table"></div>
+        <div class="field"><label for="product-status">وضعیت</label><select class="select" id="product-status" data-table-filter="#products-table"><option value="">همه وضعیت‌ها</option><option value="active">موجود</option><option value="low">کم‌موجود</option></select></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table responsive" id="products-table">
+          <thead><tr><th>قطعه</th><th>SKU</th><th>وزن و عیار</th><th>اجرت</th><th>قیمت فروش لحظه‌ای</th><th>موجودی</th><th>عملیات</th></tr></thead>
+          <tbody id="admin-products-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

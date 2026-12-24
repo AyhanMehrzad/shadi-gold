@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ورود و ثبت‌نام | شادی گلد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-barba="wrapper">
+  <main data-barba="container" data-barba-namespace="auth">
+    <section class="section-dark" style="padding-block:56px;">
+      <div class="container" style="max-width:980px;">
+        <div class="grid-2" style="gap:28px;align-items:stretch;">
+          <!-- Luxury Brand Side -->
+          <div class="glass-card" style="background:linear-gradient(155deg,#18472E,#091C12);display:grid;align-content:space-between;gap:24px;">
+            <div>
+              <img src="/svg/logos/primary-emblem-gold-foil.svg" alt="SHADIGOLD" style="width:128px;margin-bottom:18px;">
+              <h1 style="margin:0 0 10px;font-size:1.75rem;color:var(--sg-gold-bright);">ورود به خزانه شخصی شادی‌گلد</h1>
+              <p class="muted-dark" style="margin:0;">با ورود سریع از طریق کد یک‌بارمصرف موبایل یا حساب گوگل، ارزش روز طلاهای خود، فاکتورهای رسمی، آدرس‌های تبریز و کد تحویل پیک VIP را مدیریت کنید.</p>
+            </div>
+            <div style="display:grid;gap:10px;font-size:0.86rem;">
+              <div class="status-pill gold" style="justify-self:start;">ورود سریع OTP + گوگل</div>
+              <div style="opacity:0.82;">تست سریع دمو (در محیط توسعه):</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="demo-fill-customer" class="btn btn-outline-gold" style="min-height:38px;padding:0 12px;font-size:0.8rem;">شماره مشتری نمونه (09141112233)</button>
+                <button type="button" id="demo-fill-admin" class="btn btn-outline-gold" style="min-height:38px;padding:0 12px;font-size:0.8rem;">شماره مدیر گالری (09149145942)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auth Flow Side -->
+          <div class="glass-card" style="display:grid;align-content:center;gap:18px;">
+            <!-- Step 1: Phone / Google -->
+            <div id="auth-step-phone" style="display:grid;gap:16px;">
+              <h2 style="margin:0;color:var(--sg-gold-bright);">ورود یا ایجاد حساب با موبایل</h2>
+              <form id="auth-phone-form" style="display:grid;gap:14px;">
+                <div class="field">
+                  <label for="auth-phone">شماره موبایل (ایران) *</label>
+                  <input id="auth-phone" class="input sg-mono" type="tel" dir="ltr" placeholder="09149145942" required>
+                </div>
+                <div class="field">
+                  <label for="auth-fullname">نام و نام خانوادگی (برای کاربران جدید)</label>
+                  <input id="auth-fullname" class="input" type="text" placeholder="اختیاری — در اولین ثبت‌نام">
+                </div>
+                <button type="submit" class="btn btn-gold">ارسال کد تأیید ۶ رقمی (OTP)</button>
+              </form>
+
+              <div style="display:flex;align-items:center;gap:12px;opacity:0.6;font-size:0.84rem;">
+                <hr style="flex:1;border:0;border-top:1px solid rgba(207,166,84,0.28);">
+                <span>یا ورود با</span>
+                <hr style="flex:1;border:0;border-top:1px solid rgba(207,166,84,0.28);">
+              </div>
+
+              <button type="button" id="auth-google-btn" class="btn btn-outline-gold">
+                <span>ادامه با حساب Google</span>
+              </button>
+            </div>
+
+            <!-- Step 2: 6-digit OTP Verify -->
+            <div id="auth-step-otp" hidden style="display:grid;gap:16px;">
+              <h2 style="margin:0;color:var(--sg-gold-bright);">کد تأیید را وارد کنید</h2>
+              <p style="margin:0;font-size:0.9rem;opacity:0.82;">
+                کد ۶ رقمی به شماره <strong id="auth-otp-phone-label" class="sg-mono" dir="ltr"></strong> ارسال شد.
+              </p>
+
+              <div id="auth-dev-otp-banner" hidden class="glass-card" style="padding:12px;border-color:#34d399;background:rgba(16,185,129,0.12);font-size:0.86rem;">
+                حالت پیامک آزمایشی (Mock): کد تأیید شما <strong id="auth-dev-otp-code" class="sg-mono" style="color:var(--sg-gold-bright);font-size:1.05rem;"></strong>
+              </div>
+
+              <form id="auth-otp-form" style="display:grid;gap:14px;">
+                <div class="otp-inputs">
+                  <input class="otp-box" size="1" inputmode="numeric" maxlength="1" aria-label="رقم اول">
+                  <input class="otp-box" size="1" inputmode="numeric" maxlength="1" aria-label="رقم دوم">
+                  <input class="otp-box" size="1" inputmode="numeric" maxlength="1" aria-label="رقم سوم">
+                  <input class="otp-box" size="1" inputmode="numeric" maxlength="1" aria-label="رقم چهارم">
+                  <input class="otp-box" size="1" inputmode="numeric" maxlength="1" aria-label="رقم پنجم">
+                  <input class="otp-box" size="1" inputmode="numeric" maxlength="1" aria-label="رقم ششم">
+                </div>
+                <button type="submit" class="btn btn-gold">تأیید و ورود به حساب</button>
+                <button type="button" id="auth-back-phone" class="btn btn-outline-gold">تغییر شماره موبایل</button>
+              </form>
+            </div>
+
+            <!-- Step 3: Lottie Verified -->
+            <div id="auth-step-done" hidden style="text-align:center;display:grid;justify-items:center;gap:12px;padding:24px 0;">
+              <div id="auth-lottie-verified" style="width:96px;height:96px;"></div>
+              <strong style="font-size:1.2rem;color:var(--sg-gold-bright);">احراز هویت با موفقیت انجام شد</strong>
+              <span style="opacity:0.75;">در حال انتقال به پروفایل شما...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
